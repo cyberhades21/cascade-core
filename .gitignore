@@ -1,0 +1,20 @@
+# Environments / secrets
+.env
+.venv/
+venv/
+myenv/
+
+# Runtime state (DB, agent memory) — never committed
+var/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db

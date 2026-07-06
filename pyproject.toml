@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cascade-core"
+version = "0.1.0"
+description = "Domain-agnostic multi-agent simulation engine: model how a system of actors reacts to a stimulus, find the fault lines, and report the risk."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic",
+    "python-dotenv",
+    "sqlalchemy>=2.0",
+    "alembic>=1.13",
+    "pyjwt>=2.8",
+    "bcrypt>=4.0",
+    "numpy",
+    "ollama",
+    "anthropic",
+    "openai",
+    "google-generativeai",
+    "httpx",
+    "ddgs",
+    "Jinja2>=3.1",
+    "python-docx>=1.1",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+# PDF export needs GTK runtime libraries on Windows; the API degrades to 501 without it.
+pdf = ["weasyprint>=60.0", "matplotlib>=3.8", "pypdf>=4.0"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["cascade*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
