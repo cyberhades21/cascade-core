@@ -61,6 +61,10 @@ class AgentTypeConfig(BaseModel):
     #   "amplification"   — framing/amplification dynamics (media-style actors)
     #   "community"       — structural community cleavages
     fault_line_policy: str = "free"
+    # Run the belief-alignment validator on this type's reactions (needs
+    # CASCADE_BELIEF_VALIDATE=1 too). Reserve for named public actors whose
+    # documented record is worth enforcing.
+    belief_validate: bool = False
     # Attribute names copied onto every reaction dict for reporting context.
     reaction_context_attrs: list[str] = Field(default_factory=list)
 
@@ -189,6 +193,10 @@ class VerticalManifest(BaseModel):
     # Rule-based action tables used by report recommendation fallbacks.
     headline_actions: dict[str, str] = Field(default_factory=dict)
     drift_actions: dict[str, str] = Field(default_factory=dict)
+
+    # {depth_name: [tier ids]} — which tiers each simulation depth runs.
+    # Depths not listed here run every declared tier.
+    depth_tiers: dict[str, list[float]] = Field(default_factory=dict)
 
     ui: UIConfig = Field(default_factory=UIConfig)
 
