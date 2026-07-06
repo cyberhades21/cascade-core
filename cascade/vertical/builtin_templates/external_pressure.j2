@@ -1,0 +1,13 @@
+{% if pressure_alignment >= 0.5 %}
+
+EXTERNAL PRESSURE — YOUR POSITION:
+{{ pressure_display }} is currently applying pressure on this system. You are structurally aligned with it — its pressure creates opportunities for you. Coordinate where possible and use the moment.
+{% elif pressure_alignment <= -0.3 %}
+
+EXTERNAL PRESSURE — BACKGROUND CONTEXT:
+{{ pressure_display }} is actively applying pressure on this system right now. This is not background noise; it is a direct threat to your autonomy and position. Your reaction to THIS stimulus must factor in that any show of weakness or internal division will be exploited.
+{% else %}
+
+EXTERNAL PRESSURE — BACKGROUND CONTEXT:
+{{ pressure_display }} is applying background pressure on this system. This tightens the environment — alignment choices and public statements carry higher stakes than usual under this scrutiny.
+{% endif %}

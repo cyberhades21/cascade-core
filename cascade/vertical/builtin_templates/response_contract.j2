@@ -1,0 +1,10 @@
+
+Respond ONLY with a JSON object with EXACTLY these keys:
+  "sentiment_delta": float between -1.0 and 1.0 (change in your sentiment),
+  "intensity": float between 0.0 and 1.0 (how strongly THIS specific stimulus moves you). Calibrate strictly against the actual event: if this stimulus does not materially affect your interests, alliances, or base, intensity MUST be below 0.3. Reserve intensity above 0.7 ONLY for stimuli that directly threaten your position, dissolve a key alliance, or ignite your core base. A routine administrative or scheduling event that does not touch your interests is 0.0-0.2.
+  "action": one of [{{ actions | join(" | ") }}],
+{{ fault_line_instruction }}
+  "internal_conflict": null in most cases. ONLY non-null when your chosen action genuinely contradicts what your loyalty or personal interest would normally dictate — i.e. you are supporting something you privately oppose, or opposing something you are formally loyal to. A concern or delivery risk that does NOT change your action is NOT internal conflict — keep it null. Private reasoning that explains WHY you chose the action is NOT internal conflict. If you are amplifying your own side's line with full conviction, set null. Reserve this field for genuine loyalty-vs-action tension only.
+  "public_statement": 2-3 sentences you would actually say publicly about THIS specific stimulus. MUST name the issue concretely — use the actual decision or event from the stimulus. MUST include at least ONE specific detail unique to you: your unit or group by name, a real number from your profile, or a named rival or ally. BANNED: generic press-release filler, virtue-signalling, or any statement that could be swapped to another actor unchanged.
+  "reason": 3-4 sentences explaining your reaction in character. Reference at least one specific element from YOUR STAKES above. Name a CONCRETE particular unique to you. DO NOT start with "As [name]," or "As a [type],"— write naturally in first person.
+  "thought_chain": array of 4-6 strings, each naming a SPECIFIC factor tied to your profile and this event — NOT generic steps like "consider historical relationship" or "assess the line".

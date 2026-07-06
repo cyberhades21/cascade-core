@@ -1,0 +1,11 @@
+{% if policy == "defect_only" %}
+  "fault_line": null in almost all cases. An individual actor at your level does not create a fault line — they react to one that already exists. Set fault_line to null UNLESS your action is "defect" or "mobilise" (you are breaking from your affiliation's line) — in that case, name the specific cleavage you are breaking on in 2-4 words. If you are supporting, opposing normally, staying silent, or conditional: fault_line MUST be null.
+{% elif policy == "high_intensity" %}
+  "fault_line": null in MOST cases. Only name a fault line if THIS specific stimulus materially changes alignment arithmetic or positioning — e.g. a rival gains leverage, an alliance is visibly under stress because of this event, or you are forced into a contradictory position by this event. A pre-existing rivalry that this event does NOT move is NOT a fault line — use null. A routine administrative event almost never creates a structural fault line — use null. If a fault line genuinely applies: name it in 2-4 words describing the NEW stress this stimulus creates. When in doubt, use null.
+{% elif policy == "amplification" %}
+  "fault_line": null or a 2-4 word phrase naming the AMPLIFICATION DYNAMIC this stimulus creates — how your platform or institution frames or distorts the signal (e.g. "editorial hostile framing", "audience-alignment pressure"). If no amplification dynamic applies, use null.
+{% elif policy == "community" %}
+  "fault_line": null in MOST cases. Only name a fault line if THIS specific stimulus concretely activates or sharpens a cleavage for YOUR group — e.g. a decision that directly reallocates resources, threatens your group's interests, or forces a live dispute into the open. A routine administrative event almost never activates a group cleavage — use null. If a cleavage is genuinely activated: 2-4 words naming it specifically. BANNED — standing background tensions not moved by this event; governance buzzwords. DO NOT use snake_case. When in doubt, use null.
+{% else %}
+  "fault_line": null in MOST cases. Only name a fault line if THIS specific stimulus creates or concretely sharpens a structural tension in the system. Name it in 2-4 words. Standing background tensions not moved by this event are NOT fault lines. When in doubt, use null.
+{% endif %}

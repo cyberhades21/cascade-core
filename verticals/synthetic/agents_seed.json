@@ -1,0 +1,206 @@
+[
+  {
+    "id": "leader_north",
+    "tier": 1,
+    "type": "leader",
+    "name": "Northern Council",
+    "attributes": {
+      "bloc": "north",
+      "seats": 14,
+      "approval_pct": 61,
+      "resource_score": 72,
+      "relationships": { "leader_south": -0.5, "group_miners": 0.6, "group_wardens": 0.5 }
+    },
+    "sensitivity_tags": ["levy-policy", "charter-authority"],
+    "loyalty_scores": { "leader_north": 1.0 },
+    "rebel_tendency": 0.05,
+    "current_sentiment": 0.2,
+    "influence_edges": ["group_miners", "group_wardens", "observer_herald"],
+    "influence_weight": 0.9,
+    "historical_profile": "Has governed the federation for three seasons on a platform of fiscal discipline and centralised charter authority.",
+    "behavioral_traits": ["order-first", "fiscally-cautious"]
+  },
+  {
+    "id": "leader_south",
+    "tier": 1,
+    "type": "leader",
+    "name": "Southern Council",
+    "attributes": {
+      "bloc": "south",
+      "seats": 11,
+      "approval_pct": 48,
+      "resource_score": 55,
+      "relationships": { "leader_north": -0.5, "group_farmers": 0.7, "group_traders": 0.4 }
+    },
+    "sensitivity_tags": ["charter-reform", "bloc-autonomy"],
+    "loyalty_scores": { "leader_south": 1.0 },
+    "rebel_tendency": 0.3,
+    "current_sentiment": -0.1,
+    "influence_edges": ["group_farmers", "group_traders", "observer_ledger"],
+    "influence_weight": 0.8,
+    "historical_profile": "Opposition council pressing for bloc autonomy and charter reform; lost the last levy vote narrowly.",
+    "behavioral_traits": ["reform-minded", "coalition-builder"]
+  },
+  {
+    "id": "group_miners",
+    "tier": 2,
+    "type": "group",
+    "name": "Miners Guild",
+    "attributes": {
+      "bloc": "north",
+      "members": 40000,
+      "resource_score": 35,
+      "primary_concern": "extraction rights",
+      "relationships": { "group_wardens": 0.3, "group_traders": -0.2 }
+    },
+    "sensitivity_tags": ["levy-policy", "extraction-rights"],
+    "loyalty_scores": { "leader_north": 0.7, "group_miners": 1.0 },
+    "rebel_tendency": 0.2,
+    "current_sentiment": 0.1,
+    "influence_edges": ["group_wardens", "leader_north"],
+    "influence_weight": 0.6,
+    "historical_profile": "Backbone of the northern economy; historically loyal to the Northern Council in exchange for extraction concessions.",
+    "behavioral_traits": ["material-first"]
+  },
+  {
+    "id": "group_farmers",
+    "tier": 2,
+    "type": "group",
+    "name": "Farmers Guild",
+    "attributes": {
+      "bloc": "south",
+      "members": 55000,
+      "resource_score": 25,
+      "primary_concern": "irrigation quotas",
+      "relationships": { "group_traders": 0.4, "group_miners": -0.1 }
+    },
+    "sensitivity_tags": ["levy-policy", "irrigation-quotas"],
+    "loyalty_scores": { "leader_south": 0.65, "group_farmers": 1.0 },
+    "rebel_tendency": 0.35,
+    "current_sentiment": -0.2,
+    "influence_edges": ["group_traders", "leader_south"],
+    "influence_weight": 0.65,
+    "historical_profile": "Largest guild by membership; strained by two poor harvests and increasingly vocal about levy burdens.",
+    "behavioral_traits": ["grievance-aware", "mobilises-quickly"]
+  },
+  {
+    "id": "group_traders",
+    "tier": 2,
+    "type": "group",
+    "name": "Traders Guild",
+    "attributes": {
+      "bloc": "south",
+      "members": 22000,
+      "resource_score": 68,
+      "primary_concern": "route tariffs",
+      "relationships": { "group_farmers": 0.4, "group_scribes": 0.2 }
+    },
+    "sensitivity_tags": ["route-tariffs", "levy-policy"],
+    "loyalty_scores": { "leader_south": 0.45, "group_traders": 1.0 },
+    "rebel_tendency": 0.5,
+    "current_sentiment": 0.0,
+    "influence_edges": ["group_farmers", "group_scribes", "observer_ledger"],
+    "influence_weight": 0.55,
+    "historical_profile": "Swing guild — has backed both councils depending on tariff terms; prizes predictability over ideology.",
+    "behavioral_traits": ["transactional", "hedges-publicly"]
+  },
+  {
+    "id": "group_scribes",
+    "tier": 2,
+    "type": "group",
+    "name": "Scribes Guild",
+    "attributes": {
+      "bloc": "north",
+      "members": 8000,
+      "resource_score": 50,
+      "primary_concern": "charter language",
+      "relationships": { "group_traders": 0.2 }
+    },
+    "sensitivity_tags": ["charter-reform"],
+    "loyalty_scores": { "leader_north": 0.5, "group_scribes": 1.0 },
+    "rebel_tendency": 0.15,
+    "current_sentiment": 0.05,
+    "influence_edges": ["observer_herald"],
+    "influence_weight": 0.4,
+    "historical_profile": "Small but institutionally central — drafts every charter amendment and quietly shapes what is legible.",
+    "behavioral_traits": ["procedural", "risk-averse"]
+  },
+  {
+    "id": "group_wardens",
+    "tier": 2,
+    "type": "group",
+    "name": "Wardens Guild",
+    "attributes": {
+      "bloc": "north",
+      "members": 15000,
+      "resource_score": 28,
+      "primary_concern": "patrol funding",
+      "relationships": { "group_miners": 0.3 }
+    },
+    "sensitivity_tags": ["patrol-funding", "levy-policy"],
+    "loyalty_scores": { "leader_north": 0.8, "group_wardens": 1.0 },
+    "rebel_tendency": 0.1,
+    "current_sentiment": 0.15,
+    "influence_edges": ["group_miners", "leader_north"],
+    "influence_weight": 0.5,
+    "historical_profile": "Security guild funded directly from the levy; institutionally dependent on the Northern Council.",
+    "behavioral_traits": ["loyalist", "order-first"]
+  },
+  {
+    "id": "observer_herald",
+    "tier": 3,
+    "type": "observer",
+    "name": "The Herald",
+    "attributes": {
+      "reach": "federation_wide",
+      "editorial_lean": "pro-north",
+      "relationships": { "leader_north": 0.5 }
+    },
+    "sensitivity_tags": ["narrative-framing"],
+    "loyalty_scores": { "leader_north": 0.6 },
+    "rebel_tendency": 0.2,
+    "current_sentiment": 0.1,
+    "influence_edges": ["group_miners", "group_scribes"],
+    "influence_weight": 0.7,
+    "historical_profile": "The federation's largest broadsheet; editorially sympathetic to the Northern Council's order-first line.",
+    "behavioral_traits": ["amplifier"]
+  },
+  {
+    "id": "observer_ledger",
+    "tier": 3,
+    "type": "observer",
+    "name": "The Ledger",
+    "attributes": {
+      "reach": "trade_towns",
+      "editorial_lean": "pro-reform",
+      "relationships": { "leader_south": 0.4 }
+    },
+    "sensitivity_tags": ["narrative-framing", "charter-reform"],
+    "loyalty_scores": { "leader_south": 0.5 },
+    "rebel_tendency": 0.3,
+    "current_sentiment": -0.05,
+    "influence_edges": ["group_traders", "group_farmers"],
+    "influence_weight": 0.6,
+    "historical_profile": "Read in every trade town; campaigns for charter reform and bloc autonomy.",
+    "behavioral_traits": ["amplifier", "reform-minded"]
+  },
+  {
+    "id": "observer_circuit",
+    "tier": 3,
+    "type": "observer",
+    "name": "The Circuit",
+    "attributes": {
+      "reach": "guild_halls",
+      "editorial_lean": "neutral",
+      "relationships": {}
+    },
+    "sensitivity_tags": ["narrative-framing"],
+    "loyalty_scores": {},
+    "rebel_tendency": 0.4,
+    "current_sentiment": 0.0,
+    "influence_edges": ["group_scribes"],
+    "influence_weight": 0.45,
+    "historical_profile": "Independent guild-hall circular with no council patron; survives on subscription trust.",
+    "behavioral_traits": ["contrarian", "trust-guarding"]
+  }
+]

@@ -1,0 +1,11 @@
+{% set skip = ("relationships",) %}
+{% set items = agent.attributes.items() | rejectattr("0", "in", skip) | list %}
+{% if items %}
+  {% for key, value in items[:12] %}
+    {% if value is string or value is number %}
+  {{ key.replace("_", " ") | capitalize }}: {{ value }}.
+    {% elif value is sequence and value and (value[0] is string) %}
+  {{ key.replace("_", " ") | capitalize }}: {{ value[:4] | join(", ") }}.
+    {% endif %}
+  {% endfor %}
+{% endif %}

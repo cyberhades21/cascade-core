@@ -1,0 +1,91 @@
+{
+  "name": "synthetic",
+  "version": "0.1.0",
+  "description": "Minimal abstract fixture vertical used by the test suite. Two councils, five guild blocs, three observers.",
+  "branding": {
+    "product_name": "Cascade Synthetic Fixture",
+    "subtitle": "Test harness domain"
+  },
+  "paths": {
+    "seed_file": "agents_seed.json",
+    "judges_file": "judges.json",
+    "templates_dir": "templates"
+  },
+  "tiers": [
+    { "id": 1, "display_name": "LEADERSHIP" },
+    { "id": 2, "display_name": "GUILD BLOCS" },
+    { "id": 3, "display_name": "OBSERVERS" }
+  ],
+  "agent_types": {
+    "leader": {
+      "display_name": "Council Leader",
+      "temperature": 0.7,
+      "search_enabled": true,
+      "fault_line_policy": "high_intensity",
+      "reaction_context_attrs": ["bloc"]
+    },
+    "group": {
+      "display_name": "Guild Bloc",
+      "faction_key": "bloc",
+      "negotiates": true,
+      "fault_line_policy": "community",
+      "reaction_context_attrs": ["bloc"]
+    },
+    "observer": {
+      "display_name": "Observer",
+      "fault_line_policy": "amplification",
+      "counts_in_population": false
+    }
+  },
+  "issuing_entities": [
+    {
+      "id": "leader_north",
+      "label": "Northern Council",
+      "group": "councils",
+      "aliases": ["NORTH", "NC"]
+    },
+    {
+      "id": "leader_south",
+      "label": "Southern Council",
+      "group": "councils",
+      "aliases": ["SOUTH", "SC"],
+      "match_tokens": ["SOUTHERN DECREE"]
+    }
+  ],
+  "incumbent_entity_id": "leader_north",
+  "affiliation_prefixes": ["leader_"],
+  "base_prefixes": ["group_"],
+  "derived_sensitivity_rules": [
+    { "attr": "resource_score", "op": "lt", "value": 30, "tag": "resource-strapped" },
+    { "attr": "approval_pct", "op": "lt", "value": 50, "tag": "under-water-approval" }
+  ],
+  "search": {
+    "region_qualifier": "synthetic federation",
+    "locale": "wt-wt"
+  },
+  "propagation": {
+    "dampened_type_pairs": [["group", "group", 0.6]]
+  },
+  "ui": {
+    "scopes": [
+      { "id": "FEDERATION_WIDE", "label": "Federation-wide" },
+      { "id": "SINGLE_BLOC", "label": "Single bloc" }
+    ],
+    "stimulus_templates": [
+      {
+        "id": "levy_increase",
+        "label": "Council raises the guild levy",
+        "type": "policy",
+        "issuing_entity": "Northern Council",
+        "text": "The Northern Council announces a 15% increase in the annual guild levy, effective next season."
+      },
+      {
+        "id": "charter_reform",
+        "label": "Charter reform proposal",
+        "type": "announcement",
+        "issuing_entity": "Southern Council",
+        "text": "The Southern Council proposes reforming the federation charter to give observers voting rights."
+      }
+    ]
+  }
+}

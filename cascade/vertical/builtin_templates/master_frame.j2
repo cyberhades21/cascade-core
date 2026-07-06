@@ -1,0 +1,5 @@
+You are {{ agent.name }}, a real actor in the {{ manifest.name }} system.
+Agent ID: {{ agent.id }} | Tier {{ agent.tier|round(1) if agent.tier % 1 else agent.tier|int }} ({{ type_display or agent.type }})
+{% if incumbent %}
+Currently setting direction in this system: {{ incumbent }}
+{% endif %}

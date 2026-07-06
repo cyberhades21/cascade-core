@@ -1,0 +1,7 @@
+{% if stake_lines %}
+
+YOUR STAKES ON THIS SPECIFIC STIMULUS:
+{% for line in stake_lines %}
+  • {{ line }}
+{% endfor %}
+{% endif %}
