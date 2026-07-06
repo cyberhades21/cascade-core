@@ -45,17 +45,11 @@ def main() -> int:
         print(json.dumps(report, indent=2, ensure_ascii=False, default=str))
         return 0
 
-    try:
-        from ..reporting.cli_summary import format_cli_summary
-        print(format_cli_summary(report))
-    except ImportError:
-        reactions = report.get("reactions", [])
-        usage = report.get("llm_usage", {}).get("summary", {})
-        print(f"\nSimulation {report.get('simulation_id')} — vertical '{ctx.manifest.name}'")
-        print(f"  Reactions: {len(reactions)}")
-        print(f"  Fault lines: {report.get('fault_lines', [])}")
-        print(f"  LLM calls: {usage.get('calls', 0)} | tokens: {usage.get('total_tokens', 0)} "
-              f"| cost: ${usage.get('cost_usd', 0.0)}")
+    from ..reporting.cli_summary import format_cli_summary
+    print(format_cli_summary(report))
+    usage = report.get("llm_usage", {}).get("summary", {})
+    print(f"  LLM calls: {usage.get('calls', 0)} | tokens: {usage.get('total_tokens', 0)} "
+          f"| cost: ${usage.get('cost_usd', 0.0)}")
     return 0
 
 

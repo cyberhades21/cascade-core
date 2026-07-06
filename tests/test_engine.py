@@ -46,7 +46,7 @@ def test_full_simulation_mock_provider(monkeypatch):
     monkeypatch.setenv("CASCADE_MEMORY", "off")
     report = run_simulation(_stimulus(), ctx=CTX)
 
-    reactions = report.get("reactions", [])
+    reactions = report.get("raw_reactions", [])
     assert len(reactions) == 10
     tiers = [r["tier"] for r in reactions]
     assert tiers == sorted(tiers)  # cascade runs tier by tier, in order
@@ -64,7 +64,7 @@ def test_depth_custom_tiers(monkeypatch):
     report = run_simulation(
         _stimulus(depth="CUSTOM", custom_tiers=[1]), ctx=CTX
     )
-    reactions = report.get("reactions", [])
+    reactions = report.get("raw_reactions", [])
     assert len(reactions) == 2  # only the two leaders
     assert all(r["tier"] == 1 for r in reactions)
 
@@ -73,7 +73,7 @@ def test_exclude_types(monkeypatch):
     monkeypatch.setenv("CASCADE_LLM_PROVIDER", "mock")
     monkeypatch.setenv("CASCADE_MEMORY", "off")
     report = run_simulation(_stimulus(exclude_types=["observer"]), ctx=CTX)
-    assert all(r["agent_type"] != "observer" for r in report["reactions"])
+    assert all(r["agent_type"] != "observer" for r in report["raw_reactions"])
 
 
 def test_event_stream_shape(monkeypatch):
@@ -109,7 +109,7 @@ def test_represented_elsewhere_skipped(monkeypatch):
     alt.write_text(_json.dumps(seed), encoding="utf-8")
     try:
         report = run_simulation(_stimulus(), ctx=CTX, seed_file=str(alt))
-        ids = {r["agent_id"] for r in report["reactions"]}
+        ids = {r["agent_id"] for r in report["raw_reactions"]}
         assert "group_farmers" not in ids
         assert len(ids) == 9
     finally:

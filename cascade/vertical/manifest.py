@@ -183,6 +183,11 @@ class VerticalManifest(BaseModel):
         ]
     )
 
+    # Agent type whose reactions build the segment heatmap (a geographic or
+    # organizational cross-section: districts, departments, regions). Empty =
+    # no heatmap section in reports.
+    heatmap_type: str = ""
+
     anomaly_detectors: list[str] = Field(
         default_factory=lambda: ["sentiment_outlier", "cross_pressure", "cluster_novelty"]
     )

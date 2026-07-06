@@ -619,20 +619,8 @@ def run_simulation(
 
 
 def _build_report_safe(simulation_id, stimulus, reactions, propagation, agent_map, ctx):
-    """Build the full report; fall back to a raw results dict until the
-    reporting layer is available."""
-    try:
-        from ..reporting.report import build_report
-    except ImportError:
-        return {
-            "simulation_id": simulation_id,
-            "stimulus": {k: v for k, v in stimulus.items() if not k.startswith("_")},
-            "reactions": reactions,
-            "propagation": propagation,
-            "fault_lines": sorted(
-                {r["fault_line"] for r in reactions if r.get("fault_line")}
-            ),
-        }
+    """Build the full report under the report cost-tracking phase."""
+    from ..reporting.report import build_report
     with cost_tracker.annotate(phase="report", agent_id=None):
         return build_report(
             simulation_id, stimulus, reactions, propagation,
