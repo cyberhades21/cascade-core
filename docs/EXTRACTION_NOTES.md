@@ -43,6 +43,7 @@ vertical), one commit per phase — see `git log` for the boundaries.
 | Region-unit report cross-section | `heatmap_type` → generic segment heatmap |
 | Domain anomaly detectors and report sections | built-in generic detectors + `extra_detectors_module` / `vertical_report_sections` hooks |
 | Bloc-loyalty-drift analytics (rhetorical vs material) and seat modelling | **not ported** — inherently first-vertical concepts; they stay in that fork |
+| `validation/` module (placebo battery, ground-truth scoring, verdict labels) | split: the placebo/severity-inflation regression gate is domain-agnostic and now lives in `cascade/validation/` (`placebo.py`, `score.py`, `python -m cascade.validation placebo`); ground-truth winner/calibration scoring and the verdict-label ledger depend on election-specific ground truth and were **not ported** |
 
 ## Decisions taken during extraction
 

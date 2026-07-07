@@ -221,3 +221,25 @@ that, swap `mock` for a real provider and judge the prose.
 
 The report's JSON shape is locked in [REPORT_CONTRACT.md](REPORT_CONTRACT.md) —
 build your frontend against that, not against incidental fields.
+
+## 6. The placebo battery (optional, recommended)
+
+`cascade/validation/` is a severity-inflation regression gate: it runs
+deliberately inert stimuli — routine housekeeping, no real stakes — through
+the full engine and scores how often they still come back CRITICAL. A
+well-calibrated vertical should score these LOW/ELEVATED with few fault
+lines; a rising CRITICAL rate on inert input means the engine (or your
+prompts/detectors) are inflating severity, not that the world changed.
+
+Add `<vertical_dir>/placebo_stimuli.json` (see
+`verticals/corporate_risk/placebo_stimuli.json` for the shape — same item
+fields as `ui.stimulus_templates`) and run:
+
+```bash
+CASCADE_LLM_PROVIDER=mock python -m cascade.validation placebo --run --vertical verticals/<name>
+python -m cascade.validation placebo --score --vertical verticals/<name>
+```
+
+No battery file, no output — this is opt-in per vertical. Re-run it after any
+prompt, manifest, or detector change as a before/after comparison, the same
+way you'd run a test suite.

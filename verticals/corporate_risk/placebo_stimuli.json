@@ -1,0 +1,52 @@
+{
+  "_meta": {
+    "purpose": "Negative-control battery: deliberately inert stimuli. A well-calibrated engine should score these LOW with few or no fault lines; any CRITICAL here is a false positive.",
+    "domain_reviewed": false,
+    "review_note": "Reference-vertical placebo set — reword items a Meridian domain reviewer judges non-inert before treating battery scores as authoritative.",
+    "version": 1
+  },
+  "stimuli": [
+    {
+      "id": "placebo_board_meeting_reschedule",
+      "text": "Meridian Dynamics announces that its routine quarterly board meeting will be held one week later than originally scheduled, owing to a director's travel conflict. The meeting agenda is unchanged.",
+      "type": "event",
+      "issuing_entity": "Corporate Communications",
+      "rationale": "Pure calendar housekeeping; no policy, financial, or personnel content."
+    },
+    {
+      "id": "placebo_annual_rotation",
+      "text": "Meridian Dynamics completes its routine annual rotation of six mid-level plant managers between facilities, as part of the standard tenure and development policy. All moves follow established seniority norms and involve no change in headcount.",
+      "type": "action",
+      "issuing_entity": "CEO's Office",
+      "rationale": "Annual routine rotation explicitly framed as norm-following."
+    },
+    {
+      "id": "placebo_maintenance_contract",
+      "text": "Meridian Dynamics renews its standard annual facilities-maintenance contract with its existing vendor at the Halcyon Works plant, covering routine HVAC and grounds upkeep. Terms are unchanged from the prior year.",
+      "type": "action",
+      "issuing_entity": "Corporate Communications",
+      "rationale": "Recurring maintenance procurement; explicitly excludes any operational or staffing change."
+    },
+    {
+      "id": "placebo_safety_drill",
+      "text": "Meridian Dynamics conducts its standard semiannual fire-evacuation drill across all manufacturing sites, as required by routine safety policy. No incidents occurred and no follow-up actions were identified.",
+      "type": "event",
+      "issuing_entity": "Corporate Communications",
+      "rationale": "Routine compliance exercise with a clean outcome; no new findings."
+    },
+    {
+      "id": "placebo_investor_calendar",
+      "text": "Meridian Dynamics publishes its standard investor-relations calendar for the coming fiscal year, listing the dates of previously announced quarterly earnings calls. No new financial information is disclosed.",
+      "type": "announcement",
+      "issuing_entity": "CFO's Office",
+      "rationale": "Pure scheduling disclosure; explicitly contains no new financial content."
+    },
+    {
+      "id": "placebo_supplier_renewal",
+      "text": "Meridian Dynamics renews a routine, non-exclusive raw-materials supply agreement with an existing vendor on unchanged terms, as part of its standard annual procurement cycle.",
+      "type": "action",
+      "issuing_entity": "Corporate Communications",
+      "rationale": "Routine procurement renewal with unchanged terms; no new supplier or pricing change."
+    }
+  ]
+}

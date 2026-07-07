@@ -65,6 +65,9 @@ Two upstream promises keep this workable:
 .venv/Scripts/python -m pytest                 # upstream suite (synthetic vertical)
 CASCADE_LLM_PROVIDER=mock .venv/Scripts/python -m cascade.engine \
     --vertical verticals/<your_vertical> --stimulus "smoke test" --json > /dev/null
+# if you maintain a placebo_stimuli.json (see docs/VERTICAL_GUIDE.md §6):
+.venv/Scripts/python -m cascade.validation placebo --run --vertical verticals/<your_vertical>
+.venv/Scripts/python -m cascade.validation placebo --score --vertical verticals/<your_vertical>
 ```
 
 If upstream added manifest fields, they will have defaults — your
