@@ -647,8 +647,10 @@ def build_report(
             }
             opponent_move_tree = build_opponent_tree(_partial, agent_map, ctx=ctx)
         except Exception as _opp_err:
+            import sys
             import traceback as _tb
-            print(f"[cascade] opponent_tree failed (non-fatal): {_opp_err}\n{_tb.format_exc()}", flush=True)
+            print(f"[cascade] opponent_tree failed (non-fatal): {_opp_err}\n{_tb.format_exc()}",
+                  flush=True, file=sys.stderr)
 
     aggregate_sentiment_dict = {
         "volatile_percent":   round(volatile    / total * 100),
@@ -1409,12 +1411,15 @@ Do not include any text outside the JSON."""
             raise ValueError("Missing required keys in narrative response")
         return result
     except Exception as _narrative_err:
+        import sys
         import traceback as _tb
+        # stderr, not stdout — the CLI's --json mode owns stdout.
         print(
             f"[cascade] _generate_narrative failed (falling back to generic overview): "
             f"{_narrative_err}\n{_tb.format_exc()}\n"
             f"--- raw LLM response ({len(raw)} chars) ---\n{raw}\n--- end raw response ---",
             flush=True,
+            file=sys.stderr,
         )
         # Structured fallback so the report still works.
         return {

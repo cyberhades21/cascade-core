@@ -80,8 +80,8 @@ class IssuingEntity(BaseModel):
 
 
 class SearchConfig(BaseModel):
-    # Appended to entity search queries to scope results ("Tamil Nadu" was the
-    # hardcoded original; a corporate vertical might use the company name).
+    # Appended to entity search queries to scope results (the original engine
+    # hardcoded its region here; a corporate vertical might use the company name).
     region_qualifier: str = ""
     # Search-backend locale hint (DuckDuckGo region code), e.g. "us-en".
     locale: str = "wt-wt"

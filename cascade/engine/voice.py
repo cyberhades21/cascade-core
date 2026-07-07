@@ -148,7 +148,7 @@ def _entity_words(allow_set: set[str], safe_vocab: tuple | list = ()) -> set[str
 
 
 def _is_namelike(tok: str, idx: int) -> bool:
-    # All-caps acronym anywhere (TVK, AIADMK, CCI) — the common fabrication shape.
+    # All-caps acronym anywhere (OPEC, SEC, CCI) — the common fabrication shape.
     if len(tok) >= 2 and tok.isupper():
         return True
     # Capitalised word mid-sentence (a name), not a sentence-initial capital.

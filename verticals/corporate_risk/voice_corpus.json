@@ -1,0 +1,36 @@
+{
+  "exec_ceo": {
+    "workforce_reduction": [
+      { "date": "2025-03", "context": "all-hands after restructuring rumours", "quote": "We don't cut our way to the future. If the storage story needs fixing, we fix the story, not the people building it." },
+      { "date": "2024-11", "context": "Halcyon Business Wire interview", "quote": "Every company says people are its greatest asset. I'd rather show you our retention numbers than say the sentence." }
+    ],
+    "earnings": [
+      { "date": "2026-01", "context": "Q4 earnings call", "quote": "Grid-storage demand is a when, not an if. Our job is to be boringly ready when the utilities stop piloting and start buying." }
+    ],
+    "safety": [
+      { "date": "2025-08", "context": "post-incident town hall", "quote": "A cell that fails a stress test is data. A cell that fails at a customer site is a broken promise. We publish the first so we never see the second." }
+    ]
+  },
+  "exec_cfo": {
+    "earnings": [
+      { "date": "2026-01", "context": "Q4 earnings call", "quote": "We guide to what the backlog supports, not to what the narrative wants. The backlog supports what we said." },
+      { "date": "2025-05", "context": "investor day", "quote": "The rating matters more than the multiple. I will trade a point of growth for a turn of leverage every day of the week." }
+    ],
+    "workforce_reduction": [
+      { "date": "2025-03", "context": "analyst Q&A", "quote": "Cost discipline is a posture, not an event. If we ever do a one-time action, ask me what failed for the eighteen months before it." }
+    ]
+  },
+  "inv_activist": {
+    "earnings": [
+      { "date": "2026-02", "context": "Ridgeline public letter", "quote": "Meridian's controls business subsidises a storage adventure the board has never independently priced. Shareholders deserve the sum of the parts, not the story of the whole." }
+    ],
+    "governance": [
+      { "date": "2025-12", "context": "Ridgeline deck, page 3", "quote": "We asked for two seats and a capital-allocation review. We received a meeting and a slide. Our next request will not be private." }
+    ]
+  },
+  "union_metal": {
+    "union_drive": [
+      { "date": "2025-09", "context": "Local 88 rally outside Halcyon Works", "quote": "They found money for a buyback and couldn't find a wage band review. The crews noticed. That's the whole campaign." }
+    ]
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "name": "corporate_risk",
+  "version": "0.1.0",
+  "description": "Reference vertical: internal-reaction simulation for Meridian Dynamics Inc., a fictional mid-cap industrial-tech manufacturer (~12,000 staff, grid-storage batteries and industrial control systems). Models how leadership, the workforce, departments, trade press, and investors react to corporate shocks.",
+  "branding": {
+    "product_name": "Meridian Risk Cascade",
+    "subtitle": "Corporate decision pre-mortems for Meridian Dynamics Inc."
+  },
+  "paths": {
+    "seed_file": "agents_seed.json",
+    "judges_file": "judges.json",
+    "voice_corpus": "voice_corpus.json",
+    "templates_dir": "templates"
+  },
+  "tiers": [
+    { "id": 1, "display_name": "LEADERSHIP" },
+    { "id": 2, "display_name": "WORKFORCE SEGMENTS" },
+    { "id": 2.5, "display_name": "DEPARTMENTS" },
+    { "id": 3, "display_name": "MARKET & PRESS" }
+  ],
+  "agent_types": {
+    "leadership": {
+      "display_name": "Executive Leadership",
+      "temperature": 0.7,
+      "search_enabled": true,
+      "fault_line_policy": "high_intensity",
+      "reaction_context_attrs": ["division"]
+    },
+    "employee_segment": {
+      "display_name": "Employee Segment",
+      "temperature": 0.85,
+      "faction_key": "department",
+      "negotiates": true,
+      "fault_line_policy": "community",
+      "reaction_context_attrs": ["department", "site"]
+    },
+    "department": {
+      "display_name": "Department",
+      "counts_in_population": false,
+      "fault_line_policy": "defect_only",
+      "aggregation": {
+        "strategy": "member_rollup",
+        "member_type": "employee_segment",
+        "membership_attr": "department"
+      },
+      "reaction_context_attrs": ["division"]
+    },
+    "media": {
+      "display_name": "Trade & Business Press",
+      "temperature": 0.8,
+      "fault_line_policy": "amplification",
+      "counts_in_population": false
+    },
+    "investor": {
+      "display_name": "Institutional Investor",
+      "temperature": 0.6,
+      "fault_line_policy": "high_intensity",
+      "reaction_context_attrs": ["stake_pct"]
+    }
+  },
+  "issuing_entities": [
+    { "id": "exec_ceo", "label": "CEO's Office", "group": "leadership", "aliases": ["CEO", "ELENA MARSH", "MARSH"], "match_tokens": ["CHIEF EXECUTIVE"] },
+    { "id": "exec_cfo", "label": "CFO's Office", "group": "leadership", "aliases": ["CFO", "RAJAN MEHTA"], "match_tokens": ["CHIEF FINANCIAL"] },
+    { "id": "board", "label": "Board of Directors", "group": "leadership", "aliases": ["BOARD", "THE BOARD"] },
+    { "id": "dept_hr", "label": "People & Culture", "group": "corporate", "aliases": ["HR", "PEOPLE AND CULTURE"] },
+    { "id": "dept_comms", "label": "Corporate Communications", "group": "corporate", "aliases": ["COMMS", "PR"], "match_tokens": ["PRESS OFFICE"] },
+    { "id": "union_metal", "label": "United Fabrication Workers Local 88", "group": "labor", "aliases": ["LOCAL 88", "UFW", "THE UNION"] },
+    { "id": "reg_safety", "label": "Industrial Safety Authority", "group": "external", "aliases": ["ISA", "THE REGULATOR"], "match_tokens": ["SAFETY AUTHORITY"] },
+    { "id": "inv_activist", "label": "Ridgeline Capital", "group": "market", "aliases": ["RIDGELINE"], "match_tokens": ["ACTIVIST INVESTOR"] },
+    { "id": "media_wire", "label": "Halcyon Business Wire", "group": "market", "aliases": ["HBW"] },
+    { "id": "rival_vantage", "label": "Vantage Industrial", "group": "external", "aliases": ["VANTAGE"] },
+    { "id": "whistle_anon", "label": "Anonymous Whistleblower", "group": "external", "match_tokens": ["WHISTLEBLOWER"] }
+  ],
+  "incumbent_entity_id": "exec_ceo",
+  "pressure_entity_id": "reg_safety",
+  "issuer_parents": {
+    "exec_ceo": ["dept_", "exec_"]
+  },
+  "affiliation_prefixes": ["exec_", "board", "union_", "reg_", "inv_"],
+  "base_prefixes": ["seg_"],
+  "affiliation_label": "Your primary allegiances (1.0 = full alignment, 0 = none)",
+  "base_label": "Who makes up your support base (share of your base, NOT loyalty)",
+  "derived_sensitivity_rules": [
+    { "attr": "morale_score", "op": "lt", "value": 40, "tag": "morale-critical" },
+    { "attr": "attrition_risk_pct", "op": "gt", "value": 18, "tag": "flight-risk" },
+    { "attr": "tenure_years", "op": "lt", "value": 2, "tag": "new-in-role" },
+    { "attr": "utilization_pct", "op": "lt", "value": 60, "tag": "under-utilized" }
+  ],
+  "search": {
+    "region_qualifier": "Meridian Dynamics",
+    "locale": "us-en",
+    "query_templates": {
+      "leadership": "\"{name}\" {region} executive statement",
+      "investor": "\"{name}\" {region} investor position"
+    }
+  },
+  "voice_safe_vocab": [
+    "Meridian", "Meridian Dynamics", "Halcyon", "Halcyon Works", "GridVault",
+    "Ridgeline", "Ridgeline Capital", "Vantage", "Vantage Industrial",
+    "Local 88", "Industrial Safety Authority"
+  ],
+  "propagation": {
+    "dampened_type_pairs": [["employee_segment", "employee_segment", 0.6]]
+  },
+  "fault_line_banned_tokens": [
+    "TRANSPARENCY", "ACCOUNTABILITY", "GOOD GOVERNANCE", "PUBLIC INTEREST",
+    "SHAREHOLDER VALUE", "CORPORATE CULTURE", "SYNERGY", "STAKEHOLDER ALIGNMENT"
+  ],
+  "heatmap_type": "department",
+  "anomaly_detectors": ["sentiment_outlier", "cross_pressure", "cluster_novelty"],
+  "extra_detectors_module": "verticals.corporate_risk.detectors",
+  "vertical_report_sections": "verticals.corporate_risk.report_sections",
+  "headline_actions": {
+    "SEGMENT OUTLIER": "schedule a listening session with this department's leads inside the week, before the divergence hardens.",
+    "RETENTION RISK": "pre-approve counter-offers and retention grants for the flagged department's critical roles.",
+    "ORGANIZING MOMENTUM": "brief line managers on lawful-response rules and fix the named grievances before a filing window opens."
+  },
+  "depth_tiers": {
+    "FAST": [1, 3],
+    "DEEP": [1, 2, 2.5, 3],
+    "EXHAUSTIVE": [1, 2, 2.5, 3]
+  },
+  "ui": {
+    "scopes": [
+      { "id": "COMPANY_WIDE", "label": "Company-wide" },
+      { "id": "SINGLE_SITE", "label": "Single site (Halcyon Works)" }
+    ],
+    "simulation_depths": ["FAST", "DEEP", "EXHAUSTIVE"],
+    "toggles": {
+      "external_pressure_label": "Regulator scrutiny (Industrial Safety Authority is watching)"
+    },
+    "perspectives": [
+      { "id": "exec_ceo", "label": "CEO's Office" },
+      { "id": "inv_activist", "label": "Ridgeline Capital" },
+      { "id": "union_metal", "label": "Local 88" }
+    ],
+    "stimulus_templates": [
+      {
+        "id": "workforce_reduction",
+        "label": "10% workforce reduction",
+        "type": "announcement",
+        "issuing_entity": "CEO's Office",
+        "text": "Meridian Dynamics announces a 10% workforce reduction across all divisions, with manufacturing and field operations absorbing the deepest cuts. Severance is set at two weeks per year of service; the company cites softening grid-storage demand."
+      },
+      {
+        "id": "product_recall",
+        "label": "GridVault battery recall",
+        "type": "announcement",
+        "issuing_entity": "Corporate Communications",
+        "text": "Meridian Dynamics issues a voluntary recall of 40,000 GridVault storage cells after thermal-runaway incidents at two utility sites. Field service teams are ordered to prioritise recall work over all scheduled installations."
+      },
+      {
+        "id": "acquisition_rumor",
+        "label": "Vantage acquisition rumor",
+        "type": "event",
+        "issuing_entity": "Halcyon Business Wire",
+        "text": "Halcyon Business Wire reports that Vantage Industrial has engaged advisers to explore a takeover bid for Meridian Dynamics, citing three people familiar with the matter. Neither company has commented."
+      },
+      {
+        "id": "ceo_exit",
+        "label": "CEO departure",
+        "type": "announcement",
+        "issuing_entity": "Board of Directors",
+        "text": "The Board of Directors announces that CEO Elena Marsh will step down at the end of the quarter. No permanent successor is named; CFO Rajan Mehta will serve as interim chief executive."
+      },
+      {
+        "id": "data_breach",
+        "label": "Customer telemetry breach",
+        "type": "event",
+        "issuing_entity": "Corporate Communications",
+        "text": "Meridian Dynamics discloses that an intruder accessed customer telemetry data from its GridVault fleet-monitoring platform for eleven days before detection. Notification letters are going to 214 utility customers; the Industrial Safety Authority has requested a briefing."
+      },
+      {
+        "id": "union_drive",
+        "label": "Union representation filing",
+        "type": "event",
+        "issuing_entity": "United Fabrication Workers Local 88",
+        "text": "United Fabrication Workers Local 88 files for a representation election covering 2,300 production and maintenance workers at the Halcyon Works plant, citing stagnant wages and mandatory overtime."
+      },
+      {
+        "id": "plant_closure",
+        "label": "Halcyon Works line consolidation",
+        "type": "announcement",
+        "issuing_entity": "CEO's Office",
+        "text": "Meridian Dynamics announces it will consolidate two of the four production lines at Halcyon Works into its lower-cost southern facility over 18 months, affecting roughly 900 roles. Affected staff are offered relocation or severance."
+      },
+      {
+        "id": "earnings_miss",
+        "label": "Q3 earnings miss + guidance cut",
+        "type": "announcement",
+        "issuing_entity": "CFO's Office",
+        "text": "Meridian Dynamics reports Q3 revenue 12% below consensus and cuts full-year guidance, citing utility project delays and GridVault margin pressure. The dividend is held; the buyback is paused."
+      },
+      {
+        "id": "whistleblower",
+        "label": "Whistleblower safety allegation",
+        "type": "event",
+        "issuing_entity": "Anonymous Whistleblower",
+        "text": "An anonymous whistleblower complaint filed with the Industrial Safety Authority alleges that GridVault cell-stress test results were selectively reported for two product batches in the last fiscal year. The complaint has leaked to the trade press."
+      }
+    ]
+  }
+}

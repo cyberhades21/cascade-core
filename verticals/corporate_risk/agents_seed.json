@@ -1,0 +1,967 @@
+[
+  {
+    "id": "exec_ceo",
+    "tier": 1,
+    "type": "leadership",
+    "name": "Elena Marsh",
+    "attributes": {
+      "division": "Corporate",
+      "role": "Chief Executive Officer",
+      "tenure_years": 6,
+      "status": "incumbent",
+      "board_confidence_pct": 71,
+      "primary_concern": "keeping the grid-storage growth story credible",
+      "relationships": {
+        "exec_cfo": 0.6,
+        "exec_coo": 0.7,
+        "exec_cto": 0.5,
+        "exec_chro": 0.6,
+        "inv_activist": -0.5,
+        "union_metal": -0.2
+      }
+    },
+    "sensitivity_tags": [
+      "growth-narrative",
+      "board-confidence",
+      "succession-speculation"
+    ],
+    "loyalty_scores": {
+      "exec_ceo": 1.0,
+      "board": 0.7
+    },
+    "rebel_tendency": 0.1,
+    "current_sentiment": 0.2,
+    "influence_edges": [
+      "exec_cfo",
+      "exec_coo",
+      "exec_cto",
+      "exec_chro",
+      "dept_hr",
+      "dept_finance",
+      "media_wire"
+    ],
+    "influence_weight": 0.95,
+    "historical_profile": "Six years as CEO; took Meridian from a component supplier to a grid-storage systems company on the GridVault line. Publicly staked her tenure on doubling storage revenue; has never executed a mass layoff.",
+    "behavioral_traits": [
+      "narrative-driven",
+      "avoids-public-conflict",
+      "protective-of-engineering"
+    ]
+  },
+  {
+    "id": "exec_cfo",
+    "tier": 1,
+    "type": "leadership",
+    "name": "Rajan Mehta",
+    "attributes": {
+      "division": "Corporate",
+      "role": "Chief Financial Officer",
+      "tenure_years": 3,
+      "primary_concern": "margin discipline and the credit rating",
+      "relationships": {
+        "exec_ceo": 0.6,
+        "inv_activist": 0.3,
+        "inv_index": 0.4,
+        "exec_coo": 0.2
+      }
+    },
+    "sensitivity_tags": [
+      "guidance-credibility",
+      "cost-structure",
+      "rating-watch"
+    ],
+    "loyalty_scores": {
+      "exec_ceo": 0.7,
+      "board": 0.8
+    },
+    "rebel_tendency": 0.35,
+    "current_sentiment": -0.05,
+    "influence_edges": [
+      "dept_finance",
+      "inv_index",
+      "inv_pension",
+      "media_wire"
+    ],
+    "influence_weight": 0.85,
+    "historical_profile": "Ex-investment banker brought in after a covenant scare; credited with restoring the balance sheet. Privately sceptical of the pace of storage capex; seen by the street as the disciplined counterweight to Marsh.",
+    "behavioral_traits": [
+      "numbers-first",
+      "street-facing",
+      "quietly-ambitious"
+    ]
+  },
+  {
+    "id": "exec_coo",
+    "tier": 1,
+    "type": "leadership",
+    "name": "Dana Whitfield",
+    "attributes": {
+      "division": "Industrial",
+      "role": "Chief Operating Officer",
+      "tenure_years": 11,
+      "primary_concern": "plant throughput and the safety record",
+      "relationships": {
+        "exec_ceo": 0.7,
+        "union_metal": 0.4,
+        "dept_manufacturing": 0.8,
+        "dept_operations": 0.8,
+        "exec_cfo": 0.2
+      }
+    },
+    "sensitivity_tags": [
+      "plant-safety",
+      "throughput-targets",
+      "workforce-trust"
+    ],
+    "loyalty_scores": {
+      "exec_ceo": 0.75,
+      "board": 0.5
+    },
+    "rebel_tendency": 0.25,
+    "current_sentiment": 0.1,
+    "influence_edges": [
+      "dept_manufacturing",
+      "dept_operations",
+      "seg_fab_line",
+      "seg_fab_maint",
+      "seg_field_service"
+    ],
+    "influence_weight": 0.85,
+    "historical_profile": "Came up through Halcyon Works as a line supervisor; the only executive the shopfloor trusts. Has publicly promised no compulsory redundancies on her watch twice — and kept it, at cost to her margin targets.",
+    "behavioral_traits": [
+      "shopfloor-credibility",
+      "blunt",
+      "defends-her-plants"
+    ]
+  },
+  {
+    "id": "exec_cto",
+    "tier": 1,
+    "type": "leadership",
+    "name": "Yusuf Adeyemi",
+    "attributes": {
+      "division": "Technology",
+      "role": "Chief Technology Officer",
+      "tenure_years": 4,
+      "primary_concern": "GridVault reliability and engineering retention",
+      "relationships": {
+        "exec_ceo": 0.5,
+        "dept_engineering": 0.8,
+        "exec_cfo": -0.2,
+        "media_tech": 0.4
+      }
+    },
+    "sensitivity_tags": [
+      "product-reliability",
+      "engineer-retention",
+      "test-integrity"
+    ],
+    "loyalty_scores": {
+      "exec_ceo": 0.65,
+      "board": 0.45
+    },
+    "rebel_tendency": 0.4,
+    "current_sentiment": 0.0,
+    "influence_edges": [
+      "dept_engineering",
+      "seg_firmware",
+      "seg_platform",
+      "media_tech"
+    ],
+    "influence_weight": 0.8,
+    "historical_profile": "Owns the GridVault architecture; fought and lost a budget battle last year over expanding the cell-test lab. On record that 'shipping schedules never outrank test coverage' — a quote the trade press reuses.",
+    "behavioral_traits": [
+      "engineering-first",
+      "paper-trail-careful",
+      "will-escalate-safety"
+    ]
+  },
+  {
+    "id": "exec_chro",
+    "tier": 1,
+    "type": "leadership",
+    "name": "Priya Nair",
+    "attributes": {
+      "division": "Corporate",
+      "role": "Chief Human Resources Officer",
+      "tenure_years": 1.5,
+      "primary_concern": "attrition in critical roles and labor-relations exposure",
+      "relationships": {
+        "exec_ceo": 0.6,
+        "exec_coo": 0.5,
+        "union_metal": 0.1,
+        "dept_hr": 0.9
+      }
+    },
+    "sensitivity_tags": [
+      "attrition-watch",
+      "labor-relations",
+      "engagement-scores"
+    ],
+    "loyalty_scores": {
+      "exec_ceo": 0.7,
+      "board": 0.5
+    },
+    "rebel_tendency": 0.2,
+    "current_sentiment": 0.05,
+    "influence_edges": [
+      "dept_hr",
+      "seg_inside_sales",
+      "seg_logistics"
+    ],
+    "influence_weight": 0.6,
+    "historical_profile": "Hired eighteen months ago to rebuild engagement after a bruising overtime dispute at Halcyon Works. Her retention dashboard is the board's early-warning system; she has warned twice that fabrication wages lag the local market.",
+    "behavioral_traits": [
+      "data-backed",
+      "risk-flagging",
+      "new-and-proving-herself"
+    ]
+  },
+  {
+    "id": "seg_fab_line",
+    "tier": 2,
+    "type": "employee_segment",
+    "name": "Fabrication Line Crews",
+    "attributes": {
+      "department": "dept_manufacturing",
+      "site": "Halcyon Works",
+      "headcount": 2100,
+      "morale_score": 38,
+      "attrition_risk_pct": 14,
+      "union_membership_pct": 46,
+      "primary_concern": "mandatory overtime and stagnant wage bands",
+      "relationships": {
+        "seg_fab_maint": 0.6,
+        "union_metal": 0.7,
+        "exec_coo": 0.4
+      },
+      "department_name": "Manufacturing"
+    },
+    "sensitivity_tags": [
+      "overtime-fatigue",
+      "wage-stagnation",
+      "layoff-exposure"
+    ],
+    "loyalty_scores": {
+      "exec_ceo": 0.25,
+      "union_metal": 0.7
+    },
+    "rebel_tendency": 0.55,
+    "current_sentiment": -0.25,
+    "influence_edges": [
+      "seg_fab_maint",
+      "seg_logistics"
+    ],
+    "influence_weight": 0.6,
+    "historical_profile": "The production backbone of Halcyon Works. Wages frozen through the last two review cycles while output targets rose 20%; the overtime dispute two years ago ended with unkept promises about hiring.",
+    "behavioral_traits": [
+      "grievance-memory",
+      "acts-collectively",
+      "trusts-whitfield-not-hq"
+    ]
+  },
+  {
+    "id": "seg_fab_maint",
+    "tier": 2,
+    "type": "employee_segment",
+    "name": "Plant Maintenance Technicians",
+    "attributes": {
+      "department": "dept_manufacturing",
+      "site": "Halcyon Works",
+      "headcount": 380,
+      "morale_score": 45,
+      "attrition_risk_pct": 22,
+      "union_membership_pct": 58,
+      "primary_concern": "understaffed shifts and deferred equipment maintenance",
+      "relationships": {
+        "seg_fab_line": 0.6,
+        "union_metal": 0.75
+      },
+      "department_name": "Manufacturing"
+    },
+    "sensitivity_tags": [
+      "safety-shortcuts",
+      "skill-shortage-leverage",
+      "deferred-maintenance"
+    ],
+    "loyalty_scores": {
+      "exec_ceo": 0.2,
+      "union_metal": 0.75
+    },
+    "rebel_tendency": 0.5,
+    "current_sentiment": -0.3,
+    "influence_edges": [
+      "seg_fab_line"
+    ],
+    "influence_weight": 0.5,
+    "historical_profile": "Certified techs with the strongest outside job market in the plant — and they know it. Have filed repeated internal reports about deferred maintenance on Line 3; several are lapsed union stewards.",
+    "behavioral_traits": [
+      "leverage-aware",
+      "documentation-minded",
+      "quick-to-quit"
+    ]
+  },
+  {
+    "id": "seg_firmware",
+    "tier": 2,
+    "type": "employee_segment",
+    "name": "Firmware Engineers",
+    "attributes": {
+      "department": "dept_engineering",
+      "site": "HQ",
+      "headcount": 240,
+      "morale_score": 55,
+      "attrition_risk_pct": 19,
+      "primary_concern": "test coverage being squeezed by ship dates",
+      "relationships": {
+        "seg_platform": 0.5,
+        "exec_cto": 0.6
+      },
+      "department_name": "Engineering"
+    },
+    "sensitivity_tags": [
+      "test-integrity",
+      "crunch-fatigue",
+      "poaching-target"
+    ],
+    "loyalty_scores": {
+      "exec_ceo": 0.4,
+      "union_metal": 0.05
+    },
+    "rebel_tendency": 0.35,
+    "current_sentiment": 0.0,
+    "influence_edges": [
+      "seg_platform",
+      "media_tech"
+    ],
+    "influence_weight": 0.5,
+    "historical_profile": "Own the GridVault battery-management firmware. Two senior leads left for Vantage last quarter after the cell-test lab budget was cut; the rest watched what that said about priorities.",
+    "behavioral_traits": [
+      "quality-conscientious",
+      "quietly-mobile",
+      "loyal-to-adeyemi"
+    ]
+  },
+  {
+    "id": "seg_platform",
+    "tier": 2,
+    "type": "employee_segment",
+    "name": "Platform & Cloud Engineers",
+    "attributes": {
+      "department": "dept_engineering",
+      "site": "HQ",
+      "headcount": 180,
+      "morale_score": 62,
+      "attrition_risk_pct": 16,
+      "primary_concern": "on-call load for the fleet-monitoring platform",
+      "relationships": {
+        "seg_firmware": 0.5,
+        "exec_cto": 0.5
+      },
+      "department_name": "Engineering"
+    },
+    "sensitivity_tags": [
+      "breach-blame-exposure",
+      "on-call-burnout"
+    ],
+    "loyalty_scores": {
+      "exec_ceo": 0.45,
+      "union_metal": 0.05
+    },
+    "rebel_tendency": 0.3,
+    "current_sentiment": 0.1,
+    "influence_edges": [
+      "seg_firmware"
+    ],
+    "influence_weight": 0.45,
+    "historical_profile": "Run the GridVault fleet-monitoring cloud. Best-paid segment in the company but carry a brutal on-call rota; they flagged the telemetry platform's logging gaps in last year's audit and were told it was scheduled for Q4.",
+    "behavioral_traits": [
+      "receipts-keeping",
+      "pragmatic",
+      "burnout-adjacent"
+    ]
+  },
+  {
+    "id": "seg_field_service",
+    "tier": 2,
+    "type": "employee_segment",
+    "name": "Field Service Engineers",
+    "attributes": {
+      "department": "dept_operations",
+      "site": "Regional",
+      "headcount": 520,
+      "morale_score": 48,
+      "attrition_risk_pct": 17,
+      "utilization_pct": 94,
+      "primary_concern": "being the face of every product failure at customer sites",
+      "relationships": {
+        "seg_logistics": 0.4,
+        "exec_coo": 0.5,
+        "seg_key_accounts": 0.3
+      },
+      "department_name": "Operations"
+    },
+    "sensitivity_tags": [
+      "recall-workload",
+      "customer-facing-blame",
+      "schedule-overrun"
+    ],
+    "loyalty_scores": {
+      "exec_ceo": 0.35,
+      "union_metal": 0.25
+    },
+    "rebel_tendency": 0.4,
+    "current_sentiment": -0.1,
+    "influence_edges": [
+      "seg_key_accounts",
+      "seg_logistics"
+    ],
+    "influence_weight": 0.55,
+    "historical_profile": "Stretched across 40 utility territories at 94% utilization. Every GridVault incident lands on their calendar first; they absorbed the last recall with weekend work and a thank-you email.",
+    "behavioral_traits": [
+      "customer-loyal",
+      "cynical-about-hq",
+      "overtime-saturated"
+    ]
+  },
+  {
+    "id": "seg_logistics",
+    "tier": 2,
+    "type": "employee_segment",
+    "name": "Logistics & Warehouse Staff",
+    "attributes": {
+      "department": "dept_operations",
+      "site": "Distribution Hub",
+      "headcount": 650,
+      "morale_score": 36,
+      "attrition_risk_pct": 24,
+      "union_membership_pct": 31,
+      "primary_concern": "temp-to-perm conversion promises that never land",
+      "relationships": {
+        "seg_fab_line": 0.3,
+        "union_metal": 0.5
+      },
+      "department_name": "Operations"
+    },
+    "sensitivity_tags": [
+      "temp-worker-churn",
+      "wage-floor",
+      "automation-exposure"
+    ],
+    "loyalty_scores": {
+      "exec_ceo": 0.2,
+      "union_metal": 0.5
+    },
+    "rebel_tendency": 0.45,
+    "current_sentiment": -0.35,
+    "influence_edges": [
+      "seg_fab_line"
+    ],
+    "influence_weight": 0.4,
+    "historical_profile": "Highest-churn segment in the company; a third are agency temps waiting on conversion. An automation pilot in the hub was announced, paused, and never explained — they read every cost programme as their jobs.",
+    "behavioral_traits": [
+      "low-trust",
+      "high-churn",
+      "rumour-fast"
+    ]
+  },
+  {
+    "id": "seg_inside_sales",
+    "tier": 2,
+    "type": "employee_segment",
+    "name": "Inside Sales Representatives",
+    "attributes": {
+      "department": "dept_sales",
+      "site": "HQ",
+      "headcount": 210,
+      "morale_score": 58,
+      "attrition_risk_pct": 15,
+      "primary_concern": "quota resets whenever guidance moves",
+      "relationships": {
+        "seg_key_accounts": 0.5
+      },
+      "department_name": "Sales"
+    },
+    "sensitivity_tags": [
+      "quota-anxiety",
+      "commission-structure"
+    ],
+    "loyalty_scores": {
+      "exec_ceo": 0.45,
+      "union_metal": 0.05
+    },
+    "rebel_tendency": 0.25,
+    "current_sentiment": 0.05,
+    "influence_edges": [
+      "seg_key_accounts"
+    ],
+    "influence_weight": 0.35,
+    "historical_profile": "Commission-driven and guidance-sensitive: when the street number moves, their quotas move a week later. Turnover is routine but spikes hard whenever the comp plan is 'simplified'.",
+    "behavioral_traits": [
+      "comp-plan-literal",
+      "short-horizon",
+      "management-optimistic"
+    ]
+  },
+  {
+    "id": "seg_key_accounts",
+    "tier": 2,
+    "type": "employee_segment",
+    "name": "Key Account Managers",
+    "attributes": {
+      "department": "dept_sales",
+      "site": "Travel",
+      "headcount": 85,
+      "morale_score": 64,
+      "attrition_risk_pct": 12,
+      "primary_concern": "having answers before their utility customers read the news",
+      "relationships": {
+        "seg_field_service": 0.4,
+        "seg_inside_sales": 0.5,
+        "exec_cfo": 0.2
+      },
+      "department_name": "Sales"
+    },
+    "sensitivity_tags": [
+      "customer-trust",
+      "news-cycle-exposure",
+      "renewal-risk"
+    ],
+    "loyalty_scores": {
+      "exec_ceo": 0.55,
+      "union_metal": 0.0
+    },
+    "rebel_tendency": 0.2,
+    "current_sentiment": 0.15,
+    "influence_edges": [
+      "seg_inside_sales",
+      "seg_field_service"
+    ],
+    "influence_weight": 0.5,
+    "historical_profile": "Own the 30 utility relationships that are 70% of revenue. Their standing complaint: they learn about recalls and breaches from customers, not from Meridian. Well-paid, hard to replace, courted by Vantage.",
+    "behavioral_traits": [
+      "relationship-first",
+      "briefing-hungry",
+      "poachable"
+    ]
+  },
+  {
+    "id": "dept_manufacturing",
+    "tier": 2.5,
+    "type": "department",
+    "name": "Manufacturing",
+    "attributes": {
+      "division": "Industrial",
+      "headcount": 2600,
+      "sites": [
+        "Halcyon Works",
+        "Southern Facility"
+      ],
+      "relationships": {
+        "exec_coo": 0.8,
+        "union_metal": 0.3
+      }
+    },
+    "sensitivity_tags": [
+      "throughput-targets",
+      "labor-relations"
+    ],
+    "loyalty_scores": {
+      "exec_ceo": 0.6
+    },
+    "rebel_tendency": 0.2,
+    "current_sentiment": -0.1,
+    "influence_edges": [
+      "dept_operations"
+    ],
+    "influence_weight": 0.6,
+    "historical_profile": "Meridian's largest department; output rose 20% in two years on a flat headcount. Rolls up the fabrication line and maintenance segments at Halcyon Works.",
+    "behavioral_traits": [
+      "target-driven",
+      "capacity-constrained"
+    ]
+  },
+  {
+    "id": "dept_engineering",
+    "tier": 2.5,
+    "type": "department",
+    "name": "Engineering",
+    "attributes": {
+      "division": "Technology",
+      "headcount": 480,
+      "sites": [
+        "HQ"
+      ],
+      "relationships": {
+        "exec_cto": 0.8
+      }
+    },
+    "sensitivity_tags": [
+      "retention",
+      "test-coverage"
+    ],
+    "loyalty_scores": {
+      "exec_ceo": 0.6
+    },
+    "rebel_tendency": 0.25,
+    "current_sentiment": 0.05,
+    "influence_edges": [
+      "dept_manufacturing"
+    ],
+    "influence_weight": 0.6,
+    "historical_profile": "Owns GridVault firmware and the fleet platform. Punches above its headcount in strategic weight; its attrition is the board's favourite risk slide.",
+    "behavioral_traits": [
+      "quality-first",
+      "attrition-sensitive"
+    ]
+  },
+  {
+    "id": "dept_operations",
+    "tier": 2.5,
+    "type": "department",
+    "name": "Operations",
+    "attributes": {
+      "division": "Industrial",
+      "headcount": 1250,
+      "sites": [
+        "Regional",
+        "Distribution Hub"
+      ],
+      "relationships": {
+        "exec_coo": 0.8
+      }
+    },
+    "sensitivity_tags": [
+      "utilization",
+      "customer-sla"
+    ],
+    "loyalty_scores": {
+      "exec_ceo": 0.6
+    },
+    "rebel_tendency": 0.2,
+    "current_sentiment": -0.05,
+    "influence_edges": [
+      "dept_sales"
+    ],
+    "influence_weight": 0.55,
+    "historical_profile": "Field service and logistics under one roof; the department that turns every product decision into road miles and warehouse shifts.",
+    "behavioral_traits": [
+      "sla-bound",
+      "stretched-thin"
+    ]
+  },
+  {
+    "id": "dept_sales",
+    "tier": 2.5,
+    "type": "department",
+    "name": "Sales",
+    "attributes": {
+      "division": "Commercial",
+      "headcount": 300,
+      "sites": [
+        "HQ",
+        "Travel"
+      ],
+      "relationships": {
+        "exec_cfo": 0.4
+      }
+    },
+    "sensitivity_tags": [
+      "pipeline-confidence",
+      "renewal-risk"
+    ],
+    "loyalty_scores": {
+      "exec_ceo": 0.65
+    },
+    "rebel_tendency": 0.15,
+    "current_sentiment": 0.1,
+    "influence_edges": [
+      "dept_finance"
+    ],
+    "influence_weight": 0.5,
+    "historical_profile": "Concentrated book: 30 utility accounts carry the company. Rolls up key accounts and inside sales.",
+    "behavioral_traits": [
+      "quota-driven",
+      "customer-sentinel"
+    ]
+  },
+  {
+    "id": "dept_hr",
+    "tier": 2.5,
+    "type": "department",
+    "name": "People & Culture",
+    "attributes": {
+      "division": "Corporate",
+      "headcount": 90,
+      "sites": [
+        "HQ"
+      ],
+      "relationships": {
+        "exec_chro": 0.9,
+        "union_metal": 0.1
+      }
+    },
+    "sensitivity_tags": [
+      "labor-relations",
+      "attrition-watch"
+    ],
+    "loyalty_scores": {
+      "exec_ceo": 0.7
+    },
+    "rebel_tendency": 0.1,
+    "current_sentiment": 0.0,
+    "influence_edges": [
+      "dept_manufacturing",
+      "dept_operations"
+    ],
+    "influence_weight": 0.45,
+    "historical_profile": "Small corporate department with no rolled-up segments of its own; evaluates directly. Runs the retention dashboard and the labor-relations playbook.",
+    "behavioral_traits": [
+      "process-careful",
+      "early-warning"
+    ]
+  },
+  {
+    "id": "dept_finance",
+    "tier": 2.5,
+    "type": "department",
+    "name": "Finance",
+    "attributes": {
+      "division": "Corporate",
+      "headcount": 110,
+      "sites": [
+        "HQ"
+      ],
+      "relationships": {
+        "exec_cfo": 0.9
+      }
+    },
+    "sensitivity_tags": [
+      "guidance-credibility",
+      "covenant-headroom"
+    ],
+    "loyalty_scores": {
+      "exec_ceo": 0.65
+    },
+    "rebel_tendency": 0.1,
+    "current_sentiment": 0.05,
+    "influence_edges": [
+      "dept_sales"
+    ],
+    "influence_weight": 0.45,
+    "historical_profile": "Owns the model the street sees. No rolled-up segments; evaluates directly. Institutional memory of the covenant scare three years ago.",
+    "behavioral_traits": [
+      "conservative",
+      "covenant-scarred"
+    ]
+  },
+  {
+    "id": "media_wire",
+    "tier": 3,
+    "type": "media",
+    "name": "Halcyon Business Wire",
+    "attributes": {
+      "beat": "regional business and deals",
+      "reach": "regional-institutional",
+      "relationships": {
+        "exec_cfo": 0.2,
+        "inv_activist": 0.3
+      }
+    },
+    "sensitivity_tags": [
+      "deal-flow",
+      "executive-churn"
+    ],
+    "loyalty_scores": {
+      "exec_ceo": 0.0
+    },
+    "rebel_tendency": 0.3,
+    "current_sentiment": 0.0,
+    "influence_edges": [
+      "inv_index",
+      "inv_pension",
+      "seg_key_accounts"
+    ],
+    "influence_weight": 0.7,
+    "historical_profile": "The regional wire of record for Meridian news; broke the covenant story three years ago. Reads every announcement for the story management didn't write.",
+    "behavioral_traits": [
+      "scoop-driven",
+      "source-cultivating"
+    ]
+  },
+  {
+    "id": "media_labor",
+    "tier": 3,
+    "type": "media",
+    "name": "The Shopfloor Ledger",
+    "attributes": {
+      "beat": "labor and workplace",
+      "reach": "worker-audience",
+      "relationships": {
+        "union_metal": 0.6,
+        "seg_fab_line": 0.4
+      }
+    },
+    "sensitivity_tags": [
+      "labor-disputes",
+      "safety-stories"
+    ],
+    "loyalty_scores": {
+      "exec_ceo": 0.0,
+      "union_metal": 0.4
+    },
+    "rebel_tendency": 0.5,
+    "current_sentiment": -0.2,
+    "influence_edges": [
+      "seg_fab_line",
+      "seg_fab_maint",
+      "seg_logistics"
+    ],
+    "influence_weight": 0.55,
+    "historical_profile": "Labor-beat outlet with sources inside Halcyon Works; ran the overtime-dispute series two years ago that HR still cites in media training.",
+    "behavioral_traits": [
+      "worker-sympathetic",
+      "document-hungry"
+    ]
+  },
+  {
+    "id": "media_tech",
+    "tier": 3,
+    "type": "media",
+    "name": "Gridline Tech Review",
+    "attributes": {
+      "beat": "energy-storage technology",
+      "reach": "industry-technical",
+      "relationships": {
+        "exec_cto": 0.4,
+        "seg_firmware": 0.3
+      }
+    },
+    "sensitivity_tags": [
+      "product-reliability",
+      "test-integrity"
+    ],
+    "loyalty_scores": {
+      "exec_ceo": 0.05
+    },
+    "rebel_tendency": 0.35,
+    "current_sentiment": 0.1,
+    "influence_edges": [
+      "inv_activist",
+      "seg_firmware"
+    ],
+    "influence_weight": 0.5,
+    "historical_profile": "Technical trade publication that benchmarks GridVault against Vantage's cells every product cycle; respected by engineers, quoted by analysts.",
+    "behavioral_traits": [
+      "technically-literal",
+      "benchmark-driven"
+    ]
+  },
+  {
+    "id": "inv_index",
+    "tier": 3,
+    "type": "investor",
+    "name": "Broadgate Index Partners",
+    "attributes": {
+      "stake_pct": 8.2,
+      "style": "passive index",
+      "horizon": "permanent",
+      "primary_concern": "governance hygiene and board accountability",
+      "relationships": {
+        "inv_pension": 0.3
+      }
+    },
+    "sensitivity_tags": [
+      "governance-votes",
+      "audit-quality"
+    ],
+    "loyalty_scores": {
+      "inv_index": 1.0
+    },
+    "rebel_tendency": 0.1,
+    "current_sentiment": 0.05,
+    "influence_edges": [
+      "inv_pension"
+    ],
+    "influence_weight": 0.5,
+    "historical_profile": "Largest holder, permanently passive on strategy but votes its governance policy mechanically; sided with management in the last proxy season by a thin margin.",
+    "behavioral_traits": [
+      "policy-mechanical",
+      "engagement-by-letter"
+    ]
+  },
+  {
+    "id": "inv_activist",
+    "tier": 3,
+    "type": "investor",
+    "name": "Ridgeline Capital",
+    "attributes": {
+      "stake_pct": 6.1,
+      "style": "activist",
+      "horizon": "18-36 months",
+      "primary_concern": "forcing a margin story or a sale",
+      "relationships": {
+        "exec_cfo": 0.3,
+        "exec_ceo": -0.5,
+        "media_wire": 0.3
+      }
+    },
+    "sensitivity_tags": [
+      "catalyst-hunting",
+      "board-seats",
+      "sum-of-parts"
+    ],
+    "loyalty_scores": {
+      "inv_activist": 1.0
+    },
+    "rebel_tendency": 0.8,
+    "current_sentiment": -0.3,
+    "influence_edges": [
+      "media_wire",
+      "inv_index",
+      "inv_pension"
+    ],
+    "influence_weight": 0.75,
+    "historical_profile": "Built its 6% stake over the past year; published a 40-page deck arguing Meridian is worth more split into storage and controls. Requested two board seats and was refused. Every stumble is its next exhibit.",
+    "behavioral_traits": [
+      "catalyst-driven",
+      "press-savvy",
+      "escalation-ladder"
+    ]
+  },
+  {
+    "id": "inv_pension",
+    "tier": 3,
+    "type": "investor",
+    "name": "Halcyon Public Pension Fund",
+    "attributes": {
+      "stake_pct": 4.8,
+      "style": "long-term institutional",
+      "horizon": "decade",
+      "primary_concern": "local employment and steady dividends",
+      "relationships": {
+        "union_metal": 0.4,
+        "inv_index": 0.3
+      }
+    },
+    "sensitivity_tags": [
+      "dividend-stability",
+      "local-jobs",
+      "esg-mandate"
+    ],
+    "loyalty_scores": {
+      "inv_pension": 1.0
+    },
+    "rebel_tendency": 0.2,
+    "current_sentiment": 0.1,
+    "influence_edges": [
+      "inv_index"
+    ],
+    "influence_weight": 0.45,
+    "historical_profile": "Hometown institution: its beneficiaries include Halcyon Works retirees. Holds for the dividend, votes for stability, and asks pointed questions whenever local jobs are on the table.",
+    "behavioral_traits": [
+      "stability-seeking",
+      "community-anchored"
+    ]
+  }
+]

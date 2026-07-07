@@ -14,6 +14,7 @@ import json
 import os
 import queue
 import re
+import sys
 import time
 import uuid
 from collections import Counter
@@ -51,7 +52,8 @@ def load_agents(ctx: VerticalContext, seed_file: str | None = None) -> list[Agen
     if unknown:
         print(
             f"[cascade] warning: seed contains agent types not declared in vertical.json: "
-            f"{sorted(unknown)} — they will use generic fallback rendering."
+            f"{sorted(unknown)} — they will use generic fallback rendering.",
+            file=sys.stderr,
         )
     return agents
 
