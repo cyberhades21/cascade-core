@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ branding.product_name }} · Council Verdict · {{ report.roster_label }}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>{{ styles_css|safe }}</style>
+</head>
+<body>
+
+{% include "_disclaimer.html" %}
+
+<header class="cover" style="margin-bottom:5mm;padding-bottom:3mm">
+  <div class="brand">{{ branding.product_name | upper }} · COUNCIL VERDICT</div>
+  <div class="doc-title">{{ report.roster_label }}</div>
+  <div class="meta">
+    {% if council_id %}<span>{{ council_id }}</span>{% endif %}
+    {% if generated %}<span>{{ generated[:10] }}</span>{% endif %}
+    <span>{{ report.panel_size }} JUDGES</span>
+    <span>{{ report.mode }}</span>
+  </div>
+</header>
+
+<!-- Bottom line — plain-speech read, leads the verdict -->
+{% if report.voice and report.voice.bottom_line %}
+<div class="bottom-line">
+  <div class="bl-text">{{ report.voice.bottom_line }}</div>
+  {% if report.voice.confidence_note %}<div class="bl-note">{{ report.voice.confidence_note }}</div>{% endif %}
+  {% if report.voice.human_metrics %}
+  <div class="human-metrics">
+    {% for m in report.voice.human_metrics %}
+    <div class="hm-row"><span class="hm-val mono">{{ m.value }}</span> {{ m.plain }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+
+<!-- At a Glance — 3-bullet structured summary -->
+{% if report.voice and report.voice.at_a_glance %}
+<div class="at-a-glance">
+  <div class="aag-title">At a Glance</div>
+  {% for bullet in report.voice.at_a_glance %}
+  <div class="aag-item">▶ {{ bullet }}</div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="risk-banner {{ report.verdict_level }}">
+  <div class="severity-label">CONSENSUS VERDICT</div>
+  <div class="risk-title">{{ report.consensus_verdict }} — {{ report.soundness_score }}/100 soundness · {{ report.confidence }} confidence</div>
+</div>
+
+<div class="stimulus-block">
+  <div class="label">{{ report.kind|upper }} judged</div>
+  <p>{{ report.policy }}</p>
+</div>
+
+<div class="metrics-row" style="margin-bottom:5mm">
+  <div class="metric"><span class="m-val">{{ report.soundness_score }}</span><span class="m-lbl">soundness</span></div>
+  <div class="metric"><span class="m-val">{{ report.verdict_tally.APPROVE }}</span><span class="m-lbl">approve</span></div>
+  <div class="metric"><span class="m-val">{{ report.verdict_tally.REVISE }}</span><span class="m-lbl">revise</span></div>
+  <div class="metric"><span class="m-val">{{ report.verdict_tally.KILL }}</span><span class="m-lbl">kill</span></div>
+  <div class="metric"><span class="m-val">{{ report.score_dispersion }}</span><span class="m-lbl">dispersion</span></div>
+</div>
+
+{% if report.headline %}
+<section class="tight">
+  <h4>Chairman's Read</h4>
+  <p style="font-size:9.5pt">{{ report.headline }}</p>
+</section>
+{% endif %}
+
+{% if report.voice and (report.voice.aside or report.voice.contrarian_read) %}
+<section class="tight">
+  <h4>Analyst's Read</h4>
+  {% if report.voice.aside %}<div class="voice-aside">Worth noting — {{ report.voice.aside }}</div>{% endif %}
+  {% if report.voice.contrarian_read %}<div class="voice-contrarian">The contrarian read — {{ report.voice.contrarian_read }}</div>{% endif %}
+</section>
+{% endif %}
+
+{% if report.strongest_dissent %}
+<div class="decisive-callout">
+  <div class="dc-lbl">Strongest dissent — must be answered</div>
+  <div style="font-size:9.5pt;margin-top:1mm">{{ report.strongest_dissent }}</div>
+</div>
+{% endif %}
+
+{% if report.redline %}
+<section class="tight">
+  <h4>Redline — required changes</h4>
+  <ol style="font-size:9pt;padding-left:5mm;margin:0">
+    {% for r in report.redline %}
+    <li style="margin-bottom:1.5mm">
+      <strong>{{ r.fix }}</strong>
+      {% if r.raised_by %}<span class="mono" style="font-size:7.5pt;color:#948e9c"> — {{ r.raised_by }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
+
+{% if report.fact_check and report.fact_check.status == 'complete' and report.fact_check.summary and report.fact_check.summary.checked %}
+<section class="tight">
+  <h4>Fact-Check — load-bearing claims</h4>
+  <p style="font-size:9pt">{{ report.fact_check.summary.headline }}</p>
+  {% if report.fact_check.summary.flag %}<div class="mono" style="font-size:8pt;color:#E85D24;margin-top:1mm">{{ report.fact_check.summary.flag }}</div>{% endif %}
+</section>
+{% endif %}
+
+{% if report.note %}<div style="margin-top:4mm;font-size:8pt;color:#494551">{{ report.note }}</div>{% endif %}
+
+<footer style="margin-top:6mm;padding-top:2mm;border-top:0.5pt solid #ece8ef;font-size:7pt;color:#948e9c;letter-spacing:0.1em" class="mono uppercase">
+  Expert-panel judgment · {{ report.panel_size }} judges · {{ report.mode }} · {{ branding.product_name }}
+</footer>
+
+</body>
+</html>

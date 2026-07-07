@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ branding.product_name }} · War Board · {{ board.player_name }}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>{{ styles_css|safe }}</style>
+</head>
+<body>
+
+{% include "_disclaimer.html" %}
+
+<header class="cover">
+  <div class="brand">{{ branding.product_name | upper }} · WAR BOARD</div>
+  <div class="doc-title">{{ board.player_name }}</div>
+  <div class="doc-subtitle">Adversarial exchange — how the move plays out, turn by turn</div>
+  <div class="meta">
+    {% if room_id %}<span>{{ room_id }}</span>{% endif %}
+    {% if generated %}<span>{{ generated[:10] }}</span>{% endif %}
+    <span>{{ board.rounds_played }} TURNS</span>
+  </div>
+</header>
+
+<div class="advisory-disclaimer">
+  <strong>Modeled scenarios, not directives.</strong> Every turn below is a simulation of what modeled actors
+  may do and the outcome the model projects — not an instruction to any real person or organization.
+</div>
+
+<div class="risk-banner {{ board.board_verdict.level }}">
+  <div class="severity-label">BOARD CONTROL</div>
+  <div class="risk-title">{{ board.board_verdict.label }} — final momentum {{ "%+g"|format(board.final_momentum) }}</div>
+</div>
+
+<div class="stimulus-block">
+  <div class="label">Opening move · {{ board.player_name }}</div>
+  <p>{{ board.opening_move }}</p>
+</div>
+
+<section class="tight">
+  <h4>Momentum (player perspective)</h4>
+  <div class="mtrack">
+    {% for m in board.momentum_trajectory %}
+    {% set cls = 'up' if m >= 10 else ('down' if m <= -10 else 'flat') %}
+    <div class="mchip {{ cls }}">
+      <span class="mt-t">T{{ loop.index }}</span>
+      <span class="mt-v">{{ "%+g"|format(m) }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  <div style="font-size:7.5pt;color:#948e9c" class="mono">Blue = player ahead · amber = contested · orange/red = opponents ahead.</div>
+</section>
+
+{% if board.decisive_turn is not none %}
+<div class="decisive-callout">
+  <div class="dc-lbl">Decisive blow — Turn {{ board.decisive_turn + 1 }}</div>
+  {% for t in board.turns if t.turn == board.decisive_turn %}
+  <div style="font-size:9.5pt;margin-top:1mm"><strong>{{ t.actor_name }}:</strong> {{ t.move }}</div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if segment_matrix_chart %}
+<section class="no-break">
+  <h2>Segment x Turn Matrix</h2>
+  <p style="color:#666;font-size:11px;margin-top:-8px;margin-bottom:8px;">
+    Every segment's stability across the exchange — glanceable multi-turn risk, not just the current state.
+  </p>
+  <div class="chart-block"><img src="data:image/png;base64,{{ segment_matrix_chart }}" alt="Segment by turn severity matrix"></div>
+</section>
+{% endif %}
+
+<section>
+  <h2>Turn-by-turn</h2>
+  {% for t in board.turns %}
+  {% set side = t.side|lower %}
+  {% set mcls = 'up' if t.momentum >= 0 else 'down' %}
+  <div class="turn-card {{ side }}">
+    <div class="tk-head">
+      <span class="tk-actor {{ side }}">T{{ t.turn + 1 }} · {{ t.actor_name }}{% if side == 'player' %} (you){% endif %}</span>
+      {% if t.status == 'complete' %}<span class="tk-mom {{ mcls }}">{{ "%+g"|format(t.momentum) }}</span>{% else %}<span class="dim mono" style="font-size:8pt">error</span>{% endif %}
+    </div>
+    <div class="tk-move">{{ t.move }}</div>
+
+    {% if t.status == 'error' %}
+    <div style="font-size:8pt;color:#FF3B30">{{ t.error }}</div>
+    {% else %}
+    {% set s = t.aggregate_sentiment %}
+    {% if s %}
+    <div class="sentiment-bar">
+      {% if s.supportive_percent %}<div class="seg supportive" style="width:{{ s.supportive_percent }}%">{% if s.supportive_percent >= 8 %}{{ s.supportive_percent }}%{% endif %}</div>{% endif %}
+      {% if s.passive_percent %}<div class="seg passive" style="width:{{ s.passive_percent }}%">{% if s.passive_percent >= 8 %}{{ s.passive_percent }}%{% endif %}</div>{% endif %}
+      {% if s.tense_percent %}<div class="seg tense" style="width:{{ s.tense_percent }}%">{% if s.tense_percent >= 8 %}{{ s.tense_percent }}%{% endif %}</div>{% endif %}
+      {% if s.hostile_percent %}<div class="seg hostile" style="width:{{ s.hostile_percent }}%">{% if s.hostile_percent >= 8 %}{{ s.hostile_percent }}%{% endif %}</div>{% endif %}
+    </div>
+    {% endif %}
+    <div class="tk-signals">
+      {% if t.verdict %}<span>{{ t.verdict }}</span>{% endif %}
+      {% if t.net_sentiment is not none %}<span>net sentiment {{ "%+.2f"|format(t.net_sentiment) }}</span>{% endif %}
+      {% if t.hostile_tense_pct %}<span>hostile/tense {{ t.hostile_tense_pct }}%</span>{% endif %}
+      {% if t.severe_fault_lines %}<span>{{ t.severe_fault_lines }} severe fault lines</span>{% endif %}
+    </div>
+
+    {% if t.fault_lines %}
+    <div style="margin-top:1.5mm">
+      {% for fl in t.fault_lines %}
+      <div class="fl-row {{ fl.severity }}"><span class="flr-title">{{ fl.title }}</span><span class="flr-meta mono"><span class="flr-sev">{{ fl.severity }}</span></span></div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if t.your_counter %}
+    <div class="tk-preempt"><span class="lbl">Defensive option (modeled)</span><br>{{ t.your_counter }}</div>
+    {% endif %}
+
+    {% if t.next_pick %}
+    <div class="tk-branch">
+      <span class="lbl">Auto-promoted reply · {{ t.next_pick.opponent_name }} · score {{ t.next_pick.score }}</span><br>
+      {{ t.next_pick.move }}
+    </div>
+    {% endif %}
+    {% if t.alternatives %}
+    <div class="tk-branch">
+      <span class="lbl">Roads not taken</span>
+      {% for alt in t.alternatives %}
+      <div style="margin-top:0.5mm">· {{ alt.opponent_name }} ({{ alt.score }}) — {{ alt.move }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% endif %}
+  </div>
+  {% endfor %}
+</section>
+
+{% if board.note %}<div style="margin-top:4mm;font-size:8pt;color:#494551">{{ board.note }}</div>{% endif %}
+
+<footer style="margin-top:6mm;padding-top:2mm;border-top:0.5pt solid #ece8ef;font-size:7pt;color:#948e9c;letter-spacing:0.1em" class="mono uppercase">
+  Adversarial exchange · each turn's best counter auto-promoted to a real cascade · {{ branding.product_name }}
+  {% if board.provenance %}
+  <div class="provenance">Provenance: created {{ board.provenance.created_at|round|int }} · input {{ board.provenance.input_hash[:12] }} · engine {{ board.provenance.engine_version }}</div>
+  {% endif %}
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,493 @@
+/*
+ * Cascade — shared print stylesheet.
+ * Used by pdf_summary.html, pdf_comprehensive.html, pdf_full.html.
+ * Design language: white paper, JetBrains Mono for labels/data,
+ * Hanken Grotesk for prose, brand orange #E85D24 as accent.
+ */
+
+@page {
+  size: A4;
+  margin: 18mm 16mm 22mm 16mm;
+  @bottom-left {
+    content: "CONFIDENTIAL · SIMULATED SCENARIO ANALYSIS";
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7pt;
+    letter-spacing: 0.12em;
+    color: #948e9c;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " / " counter(pages);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7pt;
+    color: #948e9c;
+  }
+}
+
+@page :first {
+  @bottom-left { content: ""; }
+  @bottom-right { content: ""; }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: 'Hanken Grotesk', 'Helvetica', sans-serif;
+  font-size: 10pt;
+  line-height: 1.45;
+  color: #141218;
+  background: #fff;
+}
+
+.mono { font-family: 'JetBrains Mono', monospace; letter-spacing: 0.04em; }
+.uppercase { text-transform: uppercase; letter-spacing: 0.12em; }
+.muted { color: #494551; }
+.dim { color: #948e9c; }
+
+h1, h2, h3, h4 { font-weight: 700; line-height: 1.2; }
+h1 { font-size: 18pt; margin-bottom: 4mm; }
+h2 { font-size: 13pt; margin-top: 6mm; margin-bottom: 2.5mm; border-bottom: 1pt solid #36343a; padding-bottom: 1mm; }
+h3 { font-size: 11pt; margin-top: 4mm; margin-bottom: 2mm; color: #141218; }
+h4 { font-size: 9pt; margin-top: 3mm; margin-bottom: 1.5mm; text-transform: uppercase; letter-spacing: 0.12em; color: #494551; }
+
+p { margin-bottom: 2mm; }
+
+/* Risk banner — first impression */
+.risk-banner {
+  padding: 5mm 6mm;
+  border-left: 4pt solid;
+  margin-bottom: 6mm;
+  background: #fafafa;
+  break-inside: avoid;
+}
+.risk-banner .severity-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8pt;
+  letter-spacing: 0.2em;
+  margin-bottom: 1mm;
+}
+.risk-banner .risk-title {
+  font-size: 14pt;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.risk-banner.CRITICAL { border-left-color: #FF3B30; }
+.risk-banner.HIGH     { border-left-color: #E85D24; }
+.risk-banner.ELEVATED { border-left-color: #FFCC00; }
+.risk-banner.LOW      { border-left-color: #3B8BD4; }
+.risk-banner.CRITICAL .severity-label { color: #FF3B30; }
+.risk-banner.HIGH .severity-label     { color: #E85D24; }
+.risk-banner.ELEVATED .severity-label { color: #C19A00; }
+.risk-banner.LOW .severity-label      { color: #3B8BD4; }
+
+/* Stimulus block */
+.stimulus-block {
+  background: #f5f4f6;
+  border: 1pt solid #e6e0e9;
+  padding: 4mm 5mm;
+  margin-bottom: 5mm;
+  font-size: 9.5pt;
+  break-inside: avoid;
+}
+.stimulus-block .label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7.5pt;
+  letter-spacing: 0.15em;
+  color: #494551;
+  margin-bottom: 1.5mm;
+  text-transform: uppercase;
+}
+
+/* Generic info row (label : value) */
+.info-row { display: flex; justify-content: space-between; padding: 1mm 0; border-bottom: 0.3pt solid #ece8ef; }
+.info-row:last-child { border-bottom: none; }
+.info-row .k { color: #494551; font-size: 8.5pt; }
+.info-row .v { color: #141218; font-size: 9pt; }
+
+/* Fault line cards */
+.fault-line {
+  break-inside: avoid;
+  padding: 3mm 4mm;
+  border-left: 3pt solid #948e9c;
+  margin-bottom: 3mm;
+  background: #fcfbfd;
+}
+.fault-line.CRITICAL { border-left-color: #FF3B30; }
+.fault-line.HIGH     { border-left-color: #E85D24; }
+.fault-line.ELEVATED { border-left-color: #FFCC00; }
+.fault-line.LOW      { border-left-color: #3B8BD4; }
+.fault-line .fl-header { display: flex; justify-content: space-between; margin-bottom: 1.5mm; }
+.fault-line .fl-title  { font-weight: 700; font-size: 10pt; }
+.fault-line .fl-sev    { font-family: 'JetBrains Mono', monospace; font-size: 8pt; }
+.fault-line .fl-desc   { font-size: 9pt; line-height: 1.4; color: #141218; }
+.fault-line .fl-trigger { font-size: 8pt; color: #494551; margin-top: 1mm; font-style: italic; }
+
+/* Action items table */
+.actions { width: 100%; border-collapse: collapse; margin-top: 3mm; }
+.actions th, .actions td { text-align: left; padding: 2mm 3mm; font-size: 9pt; vertical-align: top; }
+.actions th { background: #f5f4f6; font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; letter-spacing: 0.12em; text-transform: uppercase; color: #494551; }
+.actions tbody tr { border-bottom: 0.3pt solid #ece8ef; }
+.actions tbody tr:last-child { border-bottom: none; }
+.actions .priority { font-family: 'JetBrains Mono', monospace; font-size: 8pt; letter-spacing: 0.1em; }
+.actions .priority.IMMEDIATE { color: #FF3B30; }
+.actions .priority.SHORT_TERM { color: #E85D24; }
+.actions .priority.LONG_TERM { color: #3B8BD4; }
+
+/* Numbered actions for the 1-pager (no table) */
+.action-card {
+  border-left: 2pt solid #E85D24;
+  padding: 2mm 3mm;
+  margin-bottom: 2mm;
+  background: #fff7f3;
+  break-inside: avoid;
+}
+.action-card .ac-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8pt;
+  color: #E85D24;
+  letter-spacing: 0.1em;
+}
+.action-card .ac-text { font-size: 9.5pt; margin-top: 0.5mm; }
+
+/* Segment heatmap table */
+.heatmap { width: 100%; border-collapse: collapse; }
+.heatmap th, .heatmap td { padding: 1.5mm 3mm; font-size: 8.5pt; text-align: left; border-bottom: 0.3pt solid #ece8ef; }
+.heatmap th { background: #f5f4f6; font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; letter-spacing: 0.12em; text-transform: uppercase; color: #494551; }
+.heatmap .swatch { display: inline-block; width: 8pt; height: 8pt; vertical-align: middle; margin-right: 2mm; }
+
+/* Variance / agent tables */
+.variance, .agent-table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+.variance th, .variance td,
+.agent-table th, .agent-table td { padding: 1.5mm 3mm; text-align: left; border-bottom: 0.3pt solid #ece8ef; vertical-align: top; }
+.variance th, .agent-table th { background: #f5f4f6; font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; letter-spacing: 0.12em; text-transform: uppercase; color: #494551; }
+.delta-pos { color: #19A463; font-family: 'JetBrains Mono', monospace; }
+.delta-neg { color: #FF3B30; font-family: 'JetBrains Mono', monospace; }
+
+/* Header / cover */
+.cover {
+  margin-bottom: 8mm;
+  border-bottom: 2pt solid #141218;
+  padding-bottom: 4mm;
+}
+.cover .brand {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9pt;
+  letter-spacing: 0.3em;
+  color: #E85D24;
+}
+.cover .doc-title { font-size: 22pt; font-weight: 800; margin-top: 2mm; line-height: 1.15; }
+.cover .doc-subtitle { font-size: 11pt; color: #494551; margin-top: 2mm; }
+.cover .meta { display: flex; flex-wrap: wrap; row-gap: 1.5mm; column-gap: 8mm; margin-top: 4mm; font-size: 8.5pt; color: #494551; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.08em; }
+.cover .meta span:last-child { flex-basis: 100%; }
+
+/* Narrative section */
+.narrative { font-size: 10pt; line-height: 1.55; }
+.narrative p { margin-bottom: 2.5mm; }
+
+.entity-card {
+  break-inside: avoid;
+  padding: 3mm 4mm;
+  margin-bottom: 3mm;
+  background: #fcfbfd;
+  border-left: 2pt solid #cfbcff;
+}
+.entity-card .ec-header { display: flex; justify-content: space-between; align-items: baseline; }
+.entity-card .ec-name { font-weight: 700; font-size: 10pt; }
+.entity-card .ec-meta { font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; color: #494551; letter-spacing: 0.1em; }
+.entity-card .ec-explanation { font-size: 9pt; margin-top: 1mm; }
+
+/* Sentiment chips (used in agent dumps) */
+.chip {
+  display: inline-block;
+  padding: 0.5mm 2mm;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7pt;
+  letter-spacing: 0.08em;
+  margin-right: 1mm;
+  border: 0.5pt solid #cbc4d2;
+  color: #494551;
+}
+.chip.action-support     { background: #e6faf6; color: #0E7E70; border-color: #b8e8e0; }
+.chip.action-oppose      { background: #ffe6e3; color: #B30C00; border-color: #ffb3ad; }
+.chip.action-mobilise    { background: #fff0e6; color: #B84818; border-color: #ffc7a3; }
+.chip.action-defect      { background: #ffe6f0; color: #B33567; border-color: #ffb3d1; }
+.chip.action-amplify     { background: #f3edff; color: #6F4FCC; border-color: #d4c4ff; }
+.chip.action-conditional { background: #fff8d6; color: #8A6E00; border-color: #ffe999; }
+.chip.action-silent      { background: #f0f0f2; color: #494551; }
+
+/* Agent appendix entry (used in pdf_full) */
+.agent-entry {
+  break-inside: avoid;
+  padding: 2.5mm 3mm;
+  border: 0.3pt solid #ece8ef;
+  margin-bottom: 2mm;
+  background: #fff;
+}
+.agent-entry .ae-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1mm; }
+.agent-entry .ae-name { font-weight: 700; font-size: 9.5pt; }
+.agent-entry .ae-meta { font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; color: #494551; }
+.agent-entry .ae-reason { font-size: 8.5pt; color: #141218; line-height: 1.4; margin-top: 1mm; }
+.agent-entry .ae-statement { font-size: 8.5pt; color: #141218; margin-top: 1mm; font-style: italic; border-left: 1pt solid #e7c365; padding-left: 2mm; }
+.agent-entry .ae-thought { font-size: 7.5pt; color: #494551; margin-top: 1mm; }
+.agent-entry .ae-thought li { margin-bottom: 0.3mm; list-style-position: inside; }
+
+/* Page break helpers */
+.page-break { page-break-before: always; }
+.no-break { break-inside: avoid; }
+
+/* Section spacing */
+section { margin-bottom: 5mm; }
+section.tight { margin-bottom: 3mm; }
+
+/* ── Quick-brief: outcome block (verdict + sentiment bar + metrics) ─────── */
+.outcome { display: flex; align-items: baseline; gap: 4mm; flex-wrap: wrap; margin-bottom: 2mm; }
+.verdict {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13pt; font-weight: 700; letter-spacing: 0.06em;
+}
+.verdict.CRITICAL { color: #FF3B30; }
+.verdict.HIGH     { color: #E85D24; }
+.verdict.ELEVATED { color: #C19A00; }
+.verdict.LOW      { color: #19A463; }
+.verdict-line { font-size: 8.5pt; color: #494551; }
+
+/* Stacked sentiment bar — four mutually-exclusive buckets */
+.sentiment-bar {
+  display: flex; width: 100%; height: 7mm;
+  border: 0.5pt solid #e6e0e9; overflow: hidden; margin-bottom: 1mm;
+}
+.sentiment-bar .seg {
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; color: #fff;
+  overflow: hidden; white-space: nowrap;
+}
+.sentiment-bar .seg.supportive { background: #19A463; }
+.sentiment-bar .seg.passive    { background: #948e9c; }
+.sentiment-bar .seg.tense      { background: #E6B800; color: #141218; }
+.sentiment-bar .seg.hostile    { background: #FF3B30; }
+.sentiment-legend {
+  display: flex; gap: 4mm; flex-wrap: wrap;
+  font-size: 7pt; color: #494551; letter-spacing: 0.06em; margin-bottom: 2mm;
+}
+.sentiment-legend .dot {
+  display: inline-block; width: 6pt; height: 6pt; margin-right: 1mm; vertical-align: middle;
+}
+.sentiment-legend .dot.supportive { background: #19A463; }
+.sentiment-legend .dot.passive    { background: #948e9c; }
+.sentiment-legend .dot.tense      { background: #E6B800; }
+.sentiment-legend .dot.hostile    { background: #FF3B30; }
+
+/* Metrics row */
+.metrics-row { display: flex; gap: 6mm; flex-wrap: wrap; margin-top: 1mm; }
+.metrics-row .metric { display: flex; flex-direction: column; }
+.metrics-row .m-val {
+  font-family: 'JetBrains Mono', monospace; font-size: 11pt; font-weight: 700; color: #141218;
+}
+.metrics-row .m-lbl {
+  font-size: 6.5pt; text-transform: uppercase; letter-spacing: 0.12em; color: #948e9c;
+}
+
+/* ── Quick-brief: fault-line ranked rows (compact, all lines) ───────────── */
+.fl-row {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 3mm;
+  break-inside: avoid; border-left: 3pt solid #948e9c;
+  padding: 1mm 3mm; margin-bottom: 1mm; background: #fcfbfd;
+}
+.fl-row.CRITICAL { border-left-color: #FF3B30; }
+.fl-row.HIGH     { border-left-color: #E85D24; }
+.fl-row.ELEVATED { border-left-color: #FFCC00; }
+.fl-row.LOW      { border-left-color: #3B8BD4; }
+.fl-row .flr-title   { font-size: 9pt; font-weight: 600; }
+.fl-row .flr-trigger { font-size: 7.5pt; color: #948e9c; font-weight: 400; font-style: italic; }
+
+/* Demoted short label — sits beside a promoted finding-as-headline sentence */
+.flr-tag {
+  font-size: 7pt; font-weight: 400; color: #948e9c;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  border: 0.5pt solid #cbc4d2; padding: 0.3mm 1.5mm; margin-left: 1mm;
+}
+.fl-row .flr-meta    { font-size: 8pt; white-space: nowrap; color: #494551; }
+.fl-row .flr-sev     { font-weight: 700; }
+.fl-row.CRITICAL .flr-sev { color: #FF3B30; }
+.fl-row.HIGH .flr-sev     { color: #E85D24; }
+.fl-row.ELEVATED .flr-sev { color: #C19A00; }
+.fl-row.LOW .flr-sev      { color: #3B8BD4; }
+
+/* ── Quick-brief: decision-grade action (tactic) cards ─────────────────── */
+.tactic-card {
+  break-inside: avoid; border-left: 3pt solid #E85D24;
+  padding: 2mm 3mm; margin-bottom: 2.5mm; background: #fff7f3;
+}
+.tactic-card.IMMEDIATE  { border-left-color: #FF3B30; }
+.tactic-card.SHORT_TERM { border-left-color: #E85D24; }
+.tactic-card.LONG_TERM  { border-left-color: #3B8BD4; }
+.tactic-card .tc-head { display: flex; align-items: baseline; gap: 3mm; flex-wrap: wrap; margin-bottom: 0.5mm; }
+.tactic-card .tc-priority {
+  font-family: 'JetBrains Mono', monospace; font-size: 8pt; font-weight: 700; letter-spacing: 0.1em;
+}
+.tactic-card .tc-priority.IMMEDIATE  { color: #FF3B30; }
+.tactic-card .tc-priority.SHORT_TERM { color: #E85D24; }
+.tactic-card .tc-priority.LONG_TERM  { color: #3B8BD4; }
+.tactic-card .tc-answers {
+  font-family: 'JetBrains Mono', monospace; font-size: 7pt; letter-spacing: 0.06em;
+  color: #494551; background: #efe9f5; padding: 0.3mm 1.5mm;
+}
+.tactic-card .tc-target { font-size: 7.5pt; color: #948e9c; margin-bottom: 1mm; }
+.tactic-card .tc-row { display: flex; gap: 2mm; margin-top: 0.5mm; }
+.tactic-card .tc-lbl {
+  flex: 0 0 18mm; font-family: 'JetBrains Mono', monospace; font-size: 7pt;
+  letter-spacing: 0.08em; color: #948e9c; padding-top: 0.3mm;
+}
+.tactic-card .tc-lbl.pos { color: #19A463; }
+.tactic-card .tc-lbl.neg { color: #FF3B30; }
+.tactic-card .tc-val { flex: 1; font-size: 9pt; }
+
+/* ── Vulnerability Scan: exposure cards ─────────────────────────────────── */
+.exp-score { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 14pt; }
+.exp-score.CRITICAL { color: #FF3B30; }
+.exp-score.HIGH     { color: #E85D24; }
+.exp-score.ELEVATED { color: #C19A00; }
+.exp-score.LOW      { color: #3B8BD4; }
+
+.vuln-card {
+  break-inside: avoid; border-left: 3pt solid #948e9c;
+  padding: 2.5mm 4mm; margin-bottom: 3mm; background: #fcfbfd;
+}
+.vuln-card.CRITICAL { border-left-color: #FF3B30; }
+.vuln-card.HIGH     { border-left-color: #E85D24; }
+.vuln-card.ELEVATED { border-left-color: #FFCC00; }
+.vuln-card.LOW      { border-left-color: #3B8BD4; }
+.vuln-card .vc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+.vuln-card .vc-angle { font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.12em; color: #948e9c; }
+.vuln-card .vc-via { font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; color: #948e9c; margin-left: 3mm; }
+.vuln-card .vc-attack { font-size: 9.5pt; margin: 1mm 0; }
+.vuln-card .vc-signals { display: flex; gap: 4mm; flex-wrap: wrap; font-size: 7.5pt; color: #494551; }
+.vuln-card .vc-fl { font-size: 8pt; color: #E85D24; margin-top: 1mm; }
+
+/* ── War Room: momentum track + turn cards ──────────────────────────────── */
+.mtrack { display: flex; gap: 2mm; flex-wrap: wrap; margin: 3mm 0; }
+.mchip {
+  flex: 0 0 auto; min-width: 13mm; text-align: center;
+  padding: 1.5mm 2mm; border: 0.5pt solid #e6e0e9; background: #fcfbfd;
+}
+.mchip .mt-t { font-family: 'JetBrains Mono', monospace; font-size: 6.5pt; color: #948e9c; letter-spacing: 0.1em; }
+.mchip .mt-v { font-family: 'JetBrains Mono', monospace; font-size: 11pt; font-weight: 700; display: block; }
+.mchip.up .mt-v   { color: #3B8BD4; }
+.mchip.flat .mt-v { color: #C19A00; }
+.mchip.down .mt-v { color: #E85D24; }
+
+.turn-card {
+  break-inside: avoid; border-left: 3pt solid #948e9c;
+  padding: 2.5mm 4mm; margin-bottom: 3mm; background: #fcfbfd;
+}
+.turn-card.player   { border-left-color: #3B8BD4; }
+.turn-card.opponent { border-left-color: #E85D24; }
+.turn-card .tk-head { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; margin-bottom: 1mm; }
+.turn-card .tk-actor { font-family: 'JetBrains Mono', monospace; font-size: 8pt; font-weight: 700; letter-spacing: 0.08em; }
+.turn-card .tk-actor.player   { color: #3B8BD4; }
+.turn-card .tk-actor.opponent { color: #E85D24; }
+.turn-card .tk-mom { font-family: 'JetBrains Mono', monospace; font-size: 12pt; font-weight: 700; }
+.turn-card .tk-mom.up { color: #3B8BD4; }
+.turn-card .tk-mom.down { color: #E85D24; }
+.turn-card .tk-move { font-size: 9.5pt; margin-bottom: 1mm; }
+.turn-card .tk-signals { display: flex; gap: 4mm; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; color: #494551; margin-top: 1mm; }
+.turn-card .tk-preempt { font-size: 8.5pt; margin-top: 1.5mm; border-left: 1pt solid #E85D24; padding-left: 2mm; }
+.turn-card .tk-preempt .lbl { font-family: 'JetBrains Mono', monospace; font-size: 7pt; text-transform: uppercase; letter-spacing: 0.12em; color: #E85D24; }
+.turn-card .tk-branch { font-size: 8pt; color: #494551; margin-top: 1.5mm; }
+.turn-card .tk-branch .lbl { font-family: 'JetBrains Mono', monospace; font-size: 7pt; text-transform: uppercase; letter-spacing: 0.12em; color: #948e9c; }
+.decisive-callout {
+  break-inside: avoid; border-left: 4pt solid #FF3B30; background: #fff5f4;
+  padding: 3mm 4mm; margin-bottom: 5mm;
+}
+.decisive-callout .dc-lbl { font-family: 'JetBrains Mono', monospace; font-size: 8pt; letter-spacing: 0.15em; color: #FF3B30; text-transform: uppercase; }
+
+/* ── Voice layer — plain-speech bottom line + human reads ────────────────── */
+.bottom-line {
+  break-inside: avoid; border-left: 3pt solid #E85D24; background: #fbf3ee;
+  padding: 3.5mm 4mm; margin-bottom: 5mm;
+}
+.bottom-line .bl-text { font-size: 11.5pt; font-weight: 700; line-height: 1.4; color: #141218; }
+.bottom-line .bl-note { margin-top: 2mm; font-size: 8pt; color: #6b6671; line-height: 1.4; }
+
+/* number-with-plain-read rows — the figure is kept, the read sits beside it */
+.human-metrics { margin-top: 2.5mm; }
+.human-metrics .hm-row { font-size: 8.5pt; color: #494551; margin-bottom: 0.5mm; }
+.human-metrics .hm-val { font-weight: 700; color: #141218; margin-right: 1.5mm; }
+
+/* ── matplotlib chart embeds — sit above their existing table ─────────────── */
+.chart-block {
+  break-inside: avoid; margin: 2mm 0 4mm 0; text-align: center;
+}
+.chart-block img {
+  max-width: 100%; height: auto;
+}
+
+/* At a Glance — 3-bullet structured summary, leads the analytical layers */
+.at-a-glance {
+  break-inside: avoid; border: 0.5pt solid #e6e0e9; border-left: 3pt solid #E85D24;
+  background: #fcfbfd; padding: 3mm 4mm; margin-bottom: 5mm;
+}
+.at-a-glance .aag-title {
+  font-family: 'JetBrains Mono', monospace; font-size: 8pt; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase; color: #E85D24; margin-bottom: 1.5mm;
+}
+.at-a-glance .aag-item {
+  font-size: 9.5pt; line-height: 1.5; color: #141218; margin-top: 1mm;
+}
+
+/* one grounded aside + the contrarian read (either may be absent) */
+.voice-aside, .voice-contrarian { font-size: 9pt; line-height: 1.45; margin-bottom: 1.5mm; }
+.voice-aside { color: #141218; }
+.voice-contrarian { color: #494551; border-left: 2pt solid #cfbcff; padding-left: 2.5mm; }
+
+/* ── Closing case study — continuous narrative, distinct from card lists ──── */
+.closing-case {
+  break-inside: avoid; padding: 4mm 5mm; background: #fcfbfd; border: 0.5pt solid #e6e0e9;
+}
+.closing-case p { font-size: 9.5pt; line-height: 1.55; margin-bottom: 2.5mm; color: #141218; }
+.closing-case p:last-child { margin-bottom: 0; }
+.closing-case .cc-step {
+  font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; color: #E85D24;
+}
+.closing-case .cc-quote {
+  font-style: italic; color: #36343a; border-left: 2pt solid #cfbcff; padding-left: 3mm;
+}
+.closing-case .cc-sources {
+  font-size: 7.5pt; color: #948e9c; font-style: italic;
+}
+
+/* ── Standard Page-1 disclaimer — every report flavor ─────────────────────── */
+.disclaimer-page {
+  break-inside: avoid;
+  min-height: 220mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.disclaimer-page .dp-brand {
+  font-size: 9pt; letter-spacing: 0.3em; color: #E85D24; margin-bottom: 6mm;
+}
+.disclaimer-page .dp-title {
+  font-size: 20pt; font-weight: 800; line-height: 1.2; margin-bottom: 8mm;
+  border-bottom: 2pt solid #141218; padding-bottom: 4mm;
+}
+.disclaimer-page .dp-block p {
+  font-size: 10.5pt; line-height: 1.6; margin-bottom: 4mm; color: #141218;
+}
+.disclaimer-page .dp-block strong { color: #141218; }
+.disclaimer-page .dp-footer {
+  margin-top: 10mm; padding-top: 3mm; border-top: 0.5pt solid #ece8ef;
+  font-size: 7pt; color: #948e9c; letter-spacing: 0.1em;
+}
+
+/* ── Inline advisory disclaimer — precedes demoted/advisory sections ──────── */
+.advisory-disclaimer {
+  break-inside: avoid; border-left: 3pt solid #948e9c; background: #f5f4f6;
+  padding: 2.5mm 4mm; margin-bottom: 3mm; font-size: 8.5pt; color: #494551; line-height: 1.45;
+}
+.advisory-disclaimer strong { color: #141218; }
+
+/* ── Provenance line — PDF footer receipt ──────────────────────────────────── */
+.provenance {
+  margin-top: 2mm; font-size: 6.5pt; color: #948e9c; letter-spacing: 0.06em;
+}

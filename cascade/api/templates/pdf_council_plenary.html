@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ branding.product_name }} · Full Bench Verdict</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>{{ styles_css|safe }}</style>
+</head>
+<body>
+
+{% include "_disclaimer.html" %}
+
+<header class="cover" style="margin-bottom:5mm;padding-bottom:3mm">
+  <div class="brand">{{ branding.product_name | upper }} · FULL BENCH VERDICT</div>
+  <div class="doc-title">Plenary — {{ report.roster_breakdown|length }} benches reconciled</div>
+  <div class="meta">
+    {% if council_id %}<span>{{ council_id }}</span>{% endif %}
+    {% if generated %}<span>{{ generated[:10] }}</span>{% endif %}
+    <span>{{ report.panel_size }} JUDGES</span>
+    <span>{{ report.mode }}</span>
+  </div>
+</header>
+
+<!-- Bottom line — plain-speech read, leads the plenary -->
+{% if report.voice and report.voice.bottom_line %}
+<div class="bottom-line">
+  <div class="bl-text">{{ report.voice.bottom_line }}</div>
+  {% if report.voice.confidence_note %}<div class="bl-note">{{ report.voice.confidence_note }}</div>{% endif %}
+  {% if report.voice.human_metrics %}
+  <div class="human-metrics">
+    {% for m in report.voice.human_metrics %}
+    <div class="hm-row"><span class="hm-val mono">{{ m.value }}</span> {{ m.plain }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+
+<!-- At a Glance — 3-bullet structured summary -->
+{% if report.voice and report.voice.at_a_glance %}
+<div class="at-a-glance">
+  <div class="aag-title">At a Glance</div>
+  {% for bullet in report.voice.at_a_glance %}
+  <div class="aag-item">▶ {{ bullet }}</div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="risk-banner {{ report.verdict_level }}">
+  <div class="severity-label">META-VERDICT · {{ report.agreement_label }}</div>
+  <div class="risk-title">{{ report.meta_verdict }} — {{ report.combined_soundness }}/100 combined · {{ report.confidence }} confidence</div>
+</div>
+
+<div class="stimulus-block">
+  <div class="label">{{ report.kind|upper }} judged</div>
+  <p>{{ report.policy }}</p>
+</div>
+
+<div class="metrics-row" style="margin-bottom:5mm">
+  <div class="metric"><span class="m-val">{{ report.combined_soundness }}</span><span class="m-lbl">combined</span></div>
+  <div class="metric"><span class="m-val">{{ report.verdict_tally.APPROVE }}/{{ report.verdict_tally.REVISE }}/{{ report.verdict_tally.KILL }}</span><span class="m-lbl">bench A/R/K</span></div>
+  <div class="metric"><span class="m-val">{{ report.agreement_label }}</span><span class="m-lbl">bench agreement</span></div>
+  <div class="metric"><span class="m-val">{{ report.score_dispersion }}</span><span class="m-lbl">spread</span></div>
+</div>
+
+{% if report.headline %}
+<section class="tight">
+  <h4>Meta-Chairman's Reconciliation</h4>
+  <p style="font-size:9.5pt">{{ report.headline }}</p>
+  {% if report.agreement %}<p style="font-size:9pt;color:#494551;margin-top:1mm"><strong>Agree:</strong> {{ report.agreement }}</p>{% endif %}
+</section>
+{% endif %}
+
+{% if report.voice and (report.voice.aside or report.voice.contrarian_read) %}
+<section class="tight">
+  <h4>Analyst's Read</h4>
+  {% if report.voice.aside %}<div class="voice-aside">Worth noting — {{ report.voice.aside }}</div>{% endif %}
+  {% if report.voice.contrarian_read %}<div class="voice-contrarian">The contrarian read — {{ report.voice.contrarian_read }}</div>{% endif %}
+</section>
+{% endif %}
+
+{% if report.disagreement %}
+<div class="decisive-callout">
+  <div class="dc-lbl">Where the benches split</div>
+  <div style="font-size:9.5pt;margin-top:1mm">{{ report.disagreement }}</div>
+</div>
+{% endif %}
+
+<section class="tight">
+  <h4>Bench breakdown</h4>
+  {% for b in report.roster_breakdown %}
+  <div class="vuln-card {{ b.level }}" style="margin-bottom:2mm">
+    <div class="vc-head">
+      <div><span class="vc-angle">{{ b.roster_label }}</span><span class="vc-via">{{ b.panel_size }} judges · {{ b.confidence }}</span></div>
+      <span class="exp-score {{ b.level }}">{{ b.soundness_score }}</span>
+    </div>
+    <div style="font-size:8pt;color:#948e9c" class="mono uppercase">{{ b.consensus_verdict }}</div>
+    {% if b.strongest_dissent %}<div class="vc-fl">Dissent: {{ b.strongest_dissent }}</div>{% endif %}
+  </div>
+  {% endfor %}
+</section>
+
+{% if report.unified_redline %}
+<section class="tight">
+  <h4>Unified redline — required changes (across all benches)</h4>
+  <ol style="font-size:9pt;padding-left:5mm;margin:0">
+    {% for r in report.unified_redline %}
+    <li style="margin-bottom:1.5mm">
+      <strong>{{ r.fix }}</strong>
+      {% if r.raised_by_bench %}<span class="mono" style="font-size:7.5pt;color:#948e9c"> — {{ r.raised_by_bench }}</span>{% endif %}
+      {% if r.rationale and flavor == 'full' %}<div style="font-size:8.5pt;color:#494551;margin-top:0.5mm">{{ r.rationale }}</div>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
+
+{% if report.fact_check and report.fact_check.status == 'complete' and report.fact_check.claims %}
+<section class="tight">
+  <h4>Fact-Check — load-bearing claims verified</h4>
+  <p style="font-size:8.5pt;color:#494551;margin-bottom:1.5mm">{{ report.fact_check.summary.headline }}</p>
+  {% if report.fact_check.summary.flag %}<div class="mono" style="font-size:8pt;color:#E85D24;margin-bottom:1.5mm">{{ report.fact_check.summary.flag }}</div>{% endif %}
+  {% for c in report.fact_check.claims %}
+  <div style="margin-bottom:2mm">
+    <div>
+      <span class="mono" style="font-size:7pt;letter-spacing:0.08em;color:{% if c.status == 'SUPPORTED' %}#2E7D32{% elif c.status == 'CONTESTED' %}#B26A00{% else %}#948e9c{% endif %}">{{ c.status }}</span>
+      <strong style="font-size:9pt">{{ c.claim }}</strong>
+      {% if c.raised_by %}<span class="mono" style="font-size:7pt;color:#948e9c"> — {{ c.raised_by }}{% if c.verdict_critical %} · verdict-critical{% endif %}</span>{% endif %}
+    </div>
+    {% if c.finding %}<div style="font-size:8.5pt;color:#494551;margin-top:0.5mm">{{ c.finding }}</div>{% endif %}
+    {% if c.sources %}
+    <div style="font-size:8pt;color:#666;margin-top:0.5mm">Sources: {% for s in c.sources %}<a href="{{ s.url }}" style="color:#3B8BD4;text-decoration:none">{{ s.source or 'web' }}{% if s.date %} [{{ s.date }}]{% endif %}</a>{% if not loop.last %} · {% endif %}{% endfor %}</div>
+    {% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if flavor == 'full' %}
+{% for r in report.reports %}
+<section class="tight" style="margin-top:5mm">
+  <h4>{{ r.roster_label }} — judge by judge ({{ r.consensus_verdict }} · {{ r.soundness_score }}/100)</h4>
+  {% for j in r.judgments %}
+  <div class="vuln-card {{ j.level }}" style="margin-bottom:2mm">
+    <div class="vc-head">
+      <div><span class="vc-angle">{{ j.judge_name }}</span>{% if j.axis %}<span class="vc-via">{{ j.axis }}</span>{% endif %}</div>
+      <span class="exp-score {{ j.level }}">{{ j.score }}</span>
+    </div>
+    <div style="font-size:8pt;color:#948e9c" class="mono uppercase">{{ j.verdict }}</div>
+    {% if j.key_risk %}<p class="vc-attack">Key risk: {{ j.key_risk }}</p>{% endif %}
+    {% if j.fix %}<div class="vc-fl">Fix: {{ j.fix }}</div>{% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endfor %}
+{% endif %}
+
+{% if report.note %}<div style="margin-top:4mm;font-size:8pt;color:#494551">{{ report.note }}</div>{% endif %}
+
+<footer style="margin-top:6mm;padding-top:2mm;border-top:0.5pt solid #ece8ef;font-size:7pt;color:#948e9c;letter-spacing:0.1em" class="mono uppercase">
+  Plenary · {{ report.roster_breakdown|length }} benches · {{ report.panel_size }} judges · {{ report.mode }} · {{ branding.product_name }}
+</footer>
+
+</body>
+</html>

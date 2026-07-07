@@ -781,7 +781,7 @@ def _empty_narrative_intelligence() -> dict:
 def _generate_statement_framings(
     statements: list[dict],
     stimulus_text: str,
-    issuing_party: str,
+    issuing_entity_label: str,
     ctx=None,
 ) -> list[dict] | None:
     """One LLM call to cluster public statements into 3-5 competing framings.
@@ -794,9 +794,9 @@ def _generate_statement_framings(
             for i, s in enumerate(statements[:40])
         )
 
-        party_label = issuing_party or "a neutral analyst"
+        entity_label = issuing_entity_label or "a neutral analyst"
 
-        prompt = f"""You are producing this analysis for {party_label}. A simulation just ran on this stimulus: "{_clip_clean(stimulus_text, 200)}"
+        prompt = f"""You are producing this analysis for {entity_label}. A simulation just ran on this stimulus: "{_clip_clean(stimulus_text, 200)}"
 
 Here are public statements from agents across the actor network:
 {lines}
@@ -809,8 +809,8 @@ For each framing:
 - Agent count (roughly)
 - The single sharpest, most in-character representative quote (verbatim from above, attribution: agent name)
 
-Order the framings by how consequential they are for {party_label} specifically — the framing that most helps or
-most threatens {party_label}'s position comes first, not just the one with the most agents.
+Order the framings by how consequential they are for {entity_label} specifically — the framing that most helps or
+most threatens {entity_label}'s position comes first, not just the one with the most agents.
 
 Respond ONLY with valid JSON:
 {{"framings": [{{"label": "...", "stance": "...", "faction_names": ["..."], "agent_count": 0, "representative_quote": "...", "representative_agent": "..."}}]}}"""
@@ -871,7 +871,7 @@ def _build_narrative_intelligence(
     ctx=None,
 ) -> dict:
     """Build all four narrative-intelligence sections from agent reactions."""
-    issuing_party = (
+    issuing_entity_label = (
         stimulus.get("_perspective")
         or stimulus.get("issuing_entity", "the issuing entity")
     ).strip()
@@ -915,7 +915,7 @@ def _build_narrative_intelligence(
     framing_candidates = (priority_stmts + rest_stmts)[:40]
 
     if framing_candidates:
-        framings = _generate_statement_framings(framing_candidates, stimulus_text, issuing_party, ctx)
+        framings = _generate_statement_framings(framing_candidates, stimulus_text, issuing_entity_label, ctx)
         if framings is None:
             fallback_rxns = [
                 r for r in all_reactions
@@ -1061,7 +1061,7 @@ _DEFAULT_HEADLINE_ACTIONS = {
 
 
 def _generate_brief_implications(
-    issuing_party: str,
+    issuing_entity_label: str,
     anomalies: list[str],
     orphan_subjects: list[str],
     fact_block: str = "",
@@ -1073,12 +1073,12 @@ def _generate_brief_implications(
     try:
         from ..llm.provider import get_llm_response
 
-        party = issuing_party or "the issuing entity"
+        entity = issuing_entity_label or "the issuing entity"
 
         anomaly_lines = "\n".join(f"  {i+1}. {a}" for i, a in enumerate(anomalies[:5]))
         orphan_lines = "\n".join(f"  {i+1}. {s}" for i, s in enumerate(orphan_subjects[:4]))
 
-        prompt = f"""{_domain_role(ctx)} For each signal below, write ONE concise sentence (max 15 words) stating what {party} should specifically do with that information. Be concrete — name a mechanism, counterparty, or lever. No generic verbs like "monitor" or "engage". Only name a real lever or person if it appears in the facts below — otherwise describe the mechanism generically rather than inventing a named one.
+        prompt = f"""{_domain_role(ctx)} For each signal below, write ONE concise sentence (max 15 words) stating what {entity} should specifically do with that information. Be concrete — name a mechanism, counterparty, or lever. No generic verbs like "monitor" or "engage". Only name a real lever or person if it appears in the facts below — otherwise describe the mechanism generically rather than inventing a named one.
 {fact_block}{levers_block}
 ANOMALY SIGNALS (generate one action per item):
 {anomaly_lines or "  (none)"}
@@ -1115,7 +1115,7 @@ def _build_brief_extras(
     ctx=None,
 ) -> dict:
     """Compute the quick-brief sections. Stored as report['brief_extras']."""
-    issuing_party = (stimulus.get("_perspective") or stimulus.get("issuing_entity", "the issuing entity")).strip()
+    issuing_entity_label = (stimulus.get("_perspective") or stimulus.get("issuing_entity", "the issuing entity")).strip()
     action_items = (narrative or {}).get("action_items", [])
     total_agents = len(all_reactions)
 
@@ -1135,7 +1135,7 @@ def _build_brief_extras(
     all_orphan_subjects = [s for s, _ in orphan_anomaly_subjects] + [s for s, _ in orphan_hv_subjects]
 
     llm_implications = _generate_brief_implications(
-        issuing_party,
+        issuing_entity_label,
         anomalies[:5],
         all_orphan_subjects[:4],
         fact_block=_incumbent_fact(agent_map),
@@ -1155,10 +1155,10 @@ def _build_brief_extras(
             if anomaly.upper().startswith(prefix.upper()):
                 count_m = re.search(r"(\d+)\s+'[^']*'\s+members", anomaly)
                 rb_action = template.replace("{count}", count_m.group(1) if count_m else "several")
-                rb_action = f"{issuing_party} should {rb_action}"
+                rb_action = f"{issuing_entity_label} should {rb_action}"
                 break
         if not rb_action:
-            rb_action = f"{issuing_party} should investigate this signal and prepare a targeted response."
+            rb_action = f"{issuing_entity_label} should investigate this signal and prepare a targeted response."
 
         llm_action = ""
         if llm_implications and i < len(llm_implications.get("headline_actions", [])):
@@ -1223,7 +1223,7 @@ def _build_brief_extras(
     volatile_count = round(volatile_pct / 100 * total_agents)
     interpretation_line = (
         f"{volatile_count} of {total_agents} agents are hostile or tense. "
-        f"If they tip fully hostile, {issuing_party} loses narrative control of this stimulus "
+        f"If they tip fully hostile, {issuing_entity_label} loses narrative control of this stimulus "
         f"and rivals capture the framing."
     )
     sentiment_interpretation = {

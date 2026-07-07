@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ branding.product_name }} · Narrative Dossier · {{ report.simulation_id }}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>{{ styles_css|safe }}</style>
+<style>
+/* Narrative Dossier — extra styles */
+.quote-block {
+  border-left: 3pt solid #E85D24;
+  padding: 3mm 5mm;
+  margin: 2mm 0;
+  background: #fafafa;
+  break-inside: avoid;
+}
+.quote-block .speaker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7.5pt;
+  letter-spacing: 0.12em;
+  color: #E85D24;
+  margin-bottom: 1.5mm;
+}
+.quote-block .text {
+  font-size: 10.5pt;
+  font-style: italic;
+  line-height: 1.5;
+  color: #141218;
+}
+.framing-card {
+  border: 0.5pt solid #d4d0d8;
+  padding: 3mm 4mm;
+  margin-bottom: 3mm;
+  break-inside: avoid;
+  border-left: 3pt solid #cfbcff;
+}
+.framing-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #6F4FCC;
+  margin-bottom: 1mm;
+}
+.framing-stance {
+  font-size: 10pt;
+  color: #141218;
+  margin-bottom: 1.5mm;
+}
+.framing-meta {
+  font-size: 8pt;
+  color: #494551;
+  margin-bottom: 1.5mm;
+}
+.framing-quote {
+  font-style: italic;
+  font-size: 9.5pt;
+  color: #36343a;
+  border-left: 1pt solid #cbc4d2;
+  padding-left: 3mm;
+  margin-top: 1.5mm;
+}
+.div-row {
+  margin-bottom: 4mm;
+  padding: 3mm 4mm;
+  border: 0.5pt solid #ece8ef;
+  break-inside: avoid;
+}
+.div-risk {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7pt;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1.5mm;
+}
+.div-risk.suppressed { color: #FF3B30; }
+.div-risk.leak { color: #E85D24; }
+.div-risk.reservation { color: #494551; }
+.div-label {
+  font-size: 7.5pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #948e9c;
+  margin-bottom: 0.5mm;
+  font-family: 'JetBrains Mono', monospace;
+}
+.div-public { font-size: 9.5pt; color: #141218; font-style: italic; margin-bottom: 2mm; }
+.div-private { font-size: 9pt; color: #E85D24; }
+.stmt-row { padding: 2mm 0; border-bottom: 0.5pt solid #f0edf3; break-inside: avoid; }
+.stmt-row:last-child { border-bottom: none; }
+.stmt-agent { font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; color: #494551; margin-bottom: 0.5mm; }
+.stmt-text { font-size: 9.5pt; color: #141218; line-height: 1.4; }
+.tier-group h3 { border-top: 1pt solid #e8e5ec; padding-top: 2mm; }
+</style>
+</head>
+<body>
+
+{% include "_disclaimer.html" %}
+
+<!-- Cover -->
+<header class="cover">
+  <div class="brand">{{ branding.product_name | upper }} · NARRATIVE DOSSIER</div>
+  <div class="doc-title">{{ report.risk_banner.title }}</div>
+  <div class="doc-subtitle">Agent voice intelligence — what they said, what they meant, and who's pushing which line</div>
+  <div class="meta">
+    <span>SIM {{ report.simulation_id }}</span>
+    <span>{{ report.timestamp[:10] }}</span>
+    <span>{{ report.raw_reactions|length }} AGENTS</span>
+    {% if perspective %}<span>VIEW: {{ perspective|upper }}</span>{% endif %}
+  </div>
+</header>
+
+<!-- Bottom line — plain-speech read, leads the dossier -->
+{% if report.voice and report.voice.bottom_line %}
+<div class="bottom-line">
+  <div class="bl-text">{{ report.voice.bottom_line }}</div>
+  {% if report.voice.confidence_note %}<div class="bl-note">{{ report.voice.confidence_note }}</div>{% endif %}
+</div>
+{% if report.voice.aside or report.voice.contrarian_read %}
+<section class="tight">
+  <h4>Analyst's Read</h4>
+  {% if report.voice.aside %}<div class="voice-aside">Worth noting — {{ report.voice.aside }}</div>{% endif %}
+  {% if report.voice.contrarian_read %}<div class="voice-contrarian">The contrarian read — {{ report.voice.contrarian_read }}</div>{% endif %}
+</section>
+{% endif %}
+{% endif %}
+
+<!-- Signal + stimulus -->
+<div class="risk-banner">
+  <div class="risk-title">{{ report.risk_banner.title }}</div>
+</div>
+
+<div class="stimulus-block">
+  <div class="label">Stimulus</div>
+  <p>{{ report.stimulus.text }}</p>
+  <div class="info-row" style="margin-top:2mm"><span class="k mono uppercase">Issued by</span><span class="v">{{ report.stimulus.issuing_entity }}</span></div>
+  <div class="info-row"><span class="k mono uppercase">Scope</span><span class="v">{{ report.stimulus.scope }}</span></div>
+</div>
+
+<!-- IN THEIR WORDS — Pull Quotes -->
+{% set ni = report.narrative_intelligence %}
+{% if ni and ni.pull_quotes %}
+<section>
+  <h2>In Their Words</h2>
+  <p style="color:#666;font-size:11px;margin-top:-8px;margin-bottom:10px;">
+    The sharpest, most in-character public statements from this cascade — unswappable voices anchored to specific stakes, numbers, and documented histories.
+  </p>
+  {% for q in ni.pull_quotes %}
+  <div class="quote-block">
+    <div class="speaker">{{ q.agent_name }}{% if q.faction %} · {{ q.faction }}{% endif %} · {{ q.action|upper }}</div>
+    <div class="text">"{{ q.quote }}"</div>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+<!-- NARRATIVE WAR — Competing Framings -->
+{% if ni and ni.framings %}
+<section>
+  <h2>Narrative War — Competing Framings</h2>
+  <p style="color:#666;font-size:11px;margin-top:-8px;margin-bottom:10px;">
+    The distinct messages being pushed across the agent network in response to this stimulus. Each framing represents a cluster of actors aligned on the same public line.
+  </p>
+  {% for f in ni.framings %}
+  <div class="framing-card">
+    <div class="framing-label">{{ f.label }}</div>
+    <div class="framing-stance">{{ f.stance }}</div>
+    <div class="framing-meta">
+      {{ f.agent_count }} agent(s) ·
+      {% if f.faction_names %}Pushed by: {{ f.faction_names|join(', ') }}{% endif %}
+    </div>
+    {% if f.representative_quote %}
+    <div class="framing-quote">"{{ f.representative_quote }}"<span class="muted" style="font-size:8pt"> — {{ f.representative_agent }}</span></div>
+    {% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+<!-- PUBLIC VS PRIVATE — Divergence -->
+{% if ni and ni.divergence %}
+<section>
+  <h2>Public vs Private — Who's Saying What They Don't Mean</h2>
+  {% if ni.divergence_summary.total %}
+  <p style="color:#666;font-size:11px;margin-top:-8px;margin-bottom:10px;">
+    {{ ni.divergence_summary.total }} agent(s) show a gap between public face and private conviction.
+    {% if ni.divergence_summary.sanitised_count %}{{ ni.divergence_summary.sanitised_count }} had their real view mechanically suppressed (highest leak risk).{% endif %}
+    {% if ni.divergence_summary.top_risk_faction %}Highest concentration in: <strong>{{ ni.divergence_summary.top_risk_faction }}</strong>.{% endif %}
+  </p>
+  {% endif %}
+  {% for d in ni.divergence[:10] %}
+  <div class="div-row">
+    <div class="div-risk {% if 'suppressed' in d.risk_label %}suppressed{% elif 'leak' in d.risk_label %}leak{% else %}reservation{% endif %}">
+      {{ d.risk_label|upper }} · {{ d.agent_name }}{% if d.faction %} ({{ d.faction }}){% endif %} · Score {{ d.divergence_score }}
+    </div>
+    {% if d.public_statement %}
+    <div class="div-label">Public</div>
+    <div class="div-public">"{{ d.public_statement }}"</div>
+    {% endif %}
+    {% if d.internal_conflict %}
+    <div class="div-label">Private</div>
+    <div class="div-private">{{ d.internal_conflict }}</div>
+    {% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+<!-- STATEMENT APPENDIX — All public statements by tier -->
+{% if ni and ni.statement_feed %}
+<div class="page-break"></div>
+<section>
+  <h2>Statement Appendix — All Agent Voices ({{ ni.statement_feed|length }})</h2>
+  <p style="color:#666;font-size:11px;margin-top:-8px;margin-bottom:8px;">
+    Every public statement produced by the cascade, grouped by tier. Agents without a meaningful public statement are omitted.
+  </p>
+  {% for tier in ni.statement_feed | map(attribute='tier', default=0) | unique | sort %}
+    {% set tier_stmts = ni.statement_feed | selectattr('tier', 'equalto', tier) | list %}
+    {% if tier_stmts %}
+    {% set tname = tier_names.get('%g'|format(tier), '') %}
+    <div class="tier-group">
+    <h3>Tier {{ '%g'|format(tier) }}{% if tname %} — {{ tname }}{% endif %} ({{ tier_stmts|length }})</h3>
+    {% for s in tier_stmts %}
+    <div class="stmt-row">
+      <div class="stmt-agent">{{ s.agent_name }}{% if s.faction %} · {{ s.faction }}{% endif %} · {{ s.action|upper }} · {{ '%+.2f'|format(s.sentiment) }}{% if s.has_conflict %} · ⚠ PRIVATE CONFLICT{% endif %}</div>
+      <div class="stmt-text">"{{ s.public_statement }}"</div>
+    </div>
+    {% endfor %}
+    </div>
+    {% endif %}
+  {% endfor %}
+</section>
+{% endif %}
+
+<footer style="margin-top:8mm;padding-top:3mm;border-top:1pt solid #36343a;font-size:7.5pt;color:#494551;line-height:1.5">
+  <p class="mono uppercase" style="color:#E85D24;margin-bottom:2mm">Methodology Note</p>
+  <p>Public statements are generated by AI-driven agents constrained to name a concrete particular (a specific stake, number, or named counterpart). Internal conflict is only surfaced when the agent's action genuinely contradicts their loyalty or personal interest — private reasoning that explains a consistent action is not flagged. Statements may have been mechanically sanitised (replaced with cautious official language) when the agent's loyalty and rebel tendency precluded public opposition; the real view is shown under "Private".</p>
+  <p style="margin-top:2mm" class="dim mono uppercase">Generated {{ report.timestamp[:19] }} · Sim {{ report.simulation_id }} · {{ report.raw_reactions|length }} agents · {{ branding.product_name }} · CONFIDENTIAL</p>
+</footer>
+
+</body>
+</html>

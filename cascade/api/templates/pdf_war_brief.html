@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ branding.product_name }} · War Board Brief · {{ board.player_name }}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>{{ styles_css|safe }}</style>
+</head>
+<body>
+
+{% include "_disclaimer.html" %}
+
+<header class="cover" style="margin-bottom:5mm;padding-bottom:3mm">
+  <div class="brand">{{ branding.product_name | upper }} · WAR BOARD BRIEF</div>
+  <div class="doc-title">{{ board.player_name }}</div>
+  <div class="meta">
+    {% if room_id %}<span>{{ room_id }}</span>{% endif %}
+    {% if generated %}<span>{{ generated[:10] }}</span>{% endif %}
+    <span>{{ board.rounds_played }} TURNS</span>
+  </div>
+</header>
+
+<div class="advisory-disclaimer">
+  <strong>Modeled scenarios, not directives.</strong> Every turn below is a simulation of what modeled actors
+  may do and the outcome the model projects — not an instruction to any real person or organization.
+</div>
+
+<div class="risk-banner {{ board.board_verdict.level }}">
+  <div class="severity-label">BOARD CONTROL</div>
+  <div class="risk-title">{{ board.board_verdict.label }} — final momentum {{ "%+g"|format(board.final_momentum) }}</div>
+</div>
+
+<div class="stimulus-block">
+  <div class="label">Opening move · {{ board.player_name }}</div>
+  <p>{{ board.opening_move }}</p>
+</div>
+
+<section class="tight">
+  <h4>Momentum (player perspective)</h4>
+  <div class="mtrack">
+    {% for m in board.momentum_trajectory %}
+    {% set cls = 'up' if m >= 10 else ('down' if m <= -10 else 'flat') %}
+    <div class="mchip {{ cls }}">
+      <span class="mt-t">T{{ loop.index }}</span>
+      <span class="mt-v">{{ "%+g"|format(m) }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  <div style="font-size:7.5pt;color:#948e9c" class="mono">Blue = player ahead · amber = contested · orange/red = opponents ahead.</div>
+</section>
+
+{% if board.decisive_turn is not none %}
+<div class="decisive-callout">
+  <div class="dc-lbl">Decisive blow — Turn {{ board.decisive_turn + 1 }}</div>
+  {% for t in board.turns if t.turn == board.decisive_turn %}
+  <div style="font-size:9.5pt;margin-top:1mm"><strong>{{ t.actor_name }}:</strong> {{ t.move }}</div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if board.note %}<div style="margin-top:4mm;font-size:8pt;color:#494551">{{ board.note }}</div>{% endif %}
+
+<footer style="margin-top:6mm;padding-top:2mm;border-top:0.5pt solid #ece8ef;font-size:7pt;color:#948e9c;letter-spacing:0.1em" class="mono uppercase">
+  Adversarial exchange · {{ board.rounds_played }} turns auto-played · {{ branding.product_name }}
+</footer>
+
+</body>
+</html>

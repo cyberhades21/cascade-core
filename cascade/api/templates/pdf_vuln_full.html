@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ branding.product_name }} · Exposure Report · {{ report.subject_name }}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>{{ styles_css|safe }}</style>
+</head>
+<body>
+
+{% include "_disclaimer.html" %}
+
+<header class="cover">
+  <div class="brand">{{ branding.product_name | upper }} · EXPOSURE REPORT</div>
+  <div class="doc-title">{{ report.subject_name }}</div>
+  <div class="doc-subtitle">Exposure pre-mortem — where this subject's support base is most exposed</div>
+  <div class="meta">
+    {% if scan_id %}<span>{{ scan_id }}</span>{% endif %}
+    {% if generated %}<span>{{ generated[:10] }}</span>{% endif %}
+    <span>{{ report.n_attacks }} EXPOSURES MODELED</span>
+  </div>
+</header>
+
+<div class="advisory-disclaimer">
+  <strong>Modeled scenarios, not directives.</strong> Each exposure below projects a condition under which
+  this subject's support base could be pressured — it is not an instruction to any real actor.
+</div>
+
+<div class="risk-banner {{ report.max_level }}">
+  <div class="severity-label">MAXIMUM EXPOSURE</div>
+  <div class="risk-title">{{ report.max_exposure }}/100 — {{ report.max_level }} exposure on {{ report.subject_name }}</div>
+</div>
+
+<div class="metrics-row" style="margin-bottom:5mm">
+  <div class="metric"><span class="m-val">{{ report.max_exposure }}</span><span class="m-lbl">max exposure</span></div>
+  <div class="metric"><span class="m-val">{{ report.mean_exposure }}</span><span class="m-lbl">mean exposure</span></div>
+  <div class="metric"><span class="m-val">{{ report.n_attacks }}</span><span class="m-lbl">exposures modeled</span></div>
+  <div class="metric"><span class="m-val">{{ report.cracking_segments|length }}</span><span class="m-lbl">segments crack</span></div>
+</div>
+
+{% if report.note %}<div style="margin-bottom:5mm;font-size:8.5pt;color:#494551">{{ report.note }}</div>{% endif %}
+
+{% if segment_matrix_chart %}
+<section class="no-break">
+  <h2>Segment x Exposure Matrix</h2>
+  <p style="color:#666;font-size:11px;margin-top:-8px;margin-bottom:8px;">
+    Every segment's stability under each modeled exposure — glanceable multi-scenario risk, not just the worst case.
+  </p>
+  <div class="chart-block"><img src="data:image/png;base64,{{ segment_matrix_chart }}" alt="Segment by exposure severity matrix"></div>
+</section>
+{% endif %}
+
+<section>
+  <h2>Exposures — ranked by severity</h2>
+  {% for v in report.vulnerabilities %}
+  <div class="vuln-card {{ v.level }}">
+    <div class="vc-head">
+      <div>
+        <span class="exp-score {{ v.level }}" style="font-size:11pt">{{ loop.index }}.</span>
+        {% if v.angle %}<span class="vc-angle">{{ v.angle }}</span>{% endif %}
+        {% if v.issuing_entity and v.issuing_entity != 'OPPOSITION' %}<span class="vc-via">condition: {{ v.issuing_entity }}</span>{% endif %}
+      </div>
+      <span class="exp-score {{ v.level }}">{{ v.exposure_score }}</span>
+    </div>
+    <p class="vc-attack">{{ v.attack }}</p>
+    <div class="vc-signals">
+      {% if v.hostile_tense_pct %}<span>hostile/tense {{ v.hostile_tense_pct }}%</span>{% endif %}
+      {% if v.severe_fault_lines %}<span>{{ v.severe_fault_lines }} severe fault lines</span>{% endif %}
+      {% if v.critical_segments %}<span>{{ v.critical_segments|length }} segments cracking</span>{% endif %}
+      {% if v.cross_pressured %}<span>{{ v.cross_pressured|length }} cross-pressured</span>{% endif %}
+    </div>
+    {% if v.top_fault_line %}<div class="vc-fl">Top fault line: {{ v.top_fault_line }}</div>{% endif %}
+    {% if v.critical_segments %}<div style="font-size:7.5pt;color:#494551;margin-top:1mm" class="mono">Segments: {{ v.critical_segments|join(', ') }}</div>{% endif %}
+  </div>
+  {% else %}
+  <p style="font-size:9pt;color:#494551">No exposures modeled — no documented weaknesses found for this subject.</p>
+  {% endfor %}
+</section>
+
+<section class="no-break">
+  <h2>Cross-cutting exposure</h2>
+  <h4>Segments that crack (any modeled exposure)</h4>
+  {% if report.cracking_segments %}
+  <p style="font-size:9pt">{{ report.cracking_segments|join(' · ') }}</p>
+  {% else %}
+  <p style="font-size:9pt;color:#948e9c">None above threshold.</p>
+  {% endif %}
+</section>
+
+<footer style="margin-top:6mm;padding-top:2mm;border-top:0.5pt solid #ece8ef;font-size:7pt;color:#948e9c;letter-spacing:0.1em" class="mono uppercase">
+  Exposure pre-mortem · each scenario derived from the subject's own documented weaknesses · modeled, not directed · {{ branding.product_name }}
+  {% if report.provenance %}
+  <div class="provenance">Provenance: created {{ report.provenance.created_at|round|int }} · input {{ report.provenance.input_hash[:12] }} · engine {{ report.provenance.engine_version }}</div>
+  {% endif %}
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ branding.product_name }} · Comprehensive Analysis · {{ report.simulation_id }}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>{{ styles_css|safe }}</style>
+</head>
+<body>
+
+{% include "_disclaimer.html" %}
+
+<!-- Cover -->
+<header class="cover">
+  <div class="brand">{{ branding.product_name | upper }} · COMPREHENSIVE ANALYSIS</div>
+  <div class="doc-title">{{ report.risk_banner.title }}</div>
+  <div class="doc-subtitle">{{ report.stimulus.text|truncate(220) }}</div>
+  <div class="meta">
+    <span>SIM {{ report.simulation_id }}</span>
+    <span>{{ report.timestamp[:10] }}</span>
+    <span>{{ report.raw_reactions|length }} AGENTS</span>
+    {% if perspective %}<span>VIEW: {{ perspective|upper }}</span>{% endif %}
+    {% if report.headline_stat %}<span>{{ report.headline_stat.value }} · {{ report.headline_stat.label }}</span>{% endif %}
+  </div>
+</header>
+
+<!-- Bottom line — plain-speech read, leads the report -->
+{% if report.voice and report.voice.bottom_line %}
+<div class="bottom-line">
+  <div class="bl-text">{{ report.voice.bottom_line }}</div>
+  {% if report.voice.confidence_note %}<div class="bl-note">{{ report.voice.confidence_note }}</div>{% endif %}
+  {% if report.voice.human_metrics %}
+  <div class="human-metrics">
+    {% for m in report.voice.human_metrics %}
+    <div class="hm-row"><span class="hm-val mono">{{ m.value }}</span> {{ m.plain }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+
+<!-- At a Glance — 3-bullet structured summary -->
+{% if report.voice and report.voice.at_a_glance %}
+<div class="at-a-glance">
+  <div class="aag-title">At a Glance</div>
+  {% for bullet in report.voice.at_a_glance %}
+  <div class="aag-item">▶ {{ bullet }}</div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<!-- Signal + stimulus -->
+<div class="risk-banner">
+  <div class="risk-title">{{ report.risk_banner.title }}</div>
+</div>
+
+<div class="stimulus-block">
+  <div class="label">Stimulus</div>
+  <p>{{ report.stimulus.text }}</p>
+  <div class="info-row" style="margin-top:2mm"><span class="k mono uppercase">Issued by</span><span class="v">{{ report.stimulus.issuing_entity }}</span></div>
+  <div class="info-row"><span class="k mono uppercase">Scope</span><span class="v">{{ report.stimulus.scope }}</span></div>
+  <div class="info-row"><span class="k mono uppercase">Depth</span><span class="v">{{ report.stimulus.depth }}</span></div>
+  {% if perspective %}<div class="info-row"><span class="k mono uppercase">Perspective</span><span class="v">{{ perspective }}</span></div>{% endif %}
+</div>
+
+<!-- Strategic summary — bullet hierarchy -->
+<section>
+  <h2>Strategic Summary</h2>
+  <div class="action-card">
+    <div class="ac-num">{{ report.recommended_action.title }}</div>
+    {% if report.brief_extras and report.brief_extras.strategic_bullets %}
+      {% for bullet in report.brief_extras.strategic_bullets %}
+      <div class="ac-text" style="margin-top:1.5mm">• {{ bullet }}</div>
+      {% endfor %}
+    {% else %}
+      <div class="ac-text">{{ report.recommended_action.description }}</div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Analyst's read — one grounded aside + the contrarian read (may be absent) -->
+{% if report.voice and (report.voice.aside or report.voice.contrarian_read) %}
+<section class="no-break">
+  <h2>Analyst's Read</h2>
+  {% if report.voice.aside %}<div class="voice-aside">Worth noting — {{ report.voice.aside }}</div>{% endif %}
+  {% if report.voice.contrarian_read %}<div class="voice-contrarian">The contrarian read — {{ report.voice.contrarian_read }}</div>{% endif %}
+</section>
+{% endif %}
+
+<!-- What the headlines won't tell you -->
+{% if report.brief_extras and report.brief_extras.headlines_wont_tell %}
+<section class="no-break">
+  <h2>What The Headlines Won't Tell You</h2>
+  <p style="color:#666;font-size:11px;margin-top:-8px;margin-bottom:10px;">
+    Findings only the cascade surfaced — NOT in the press release. Each entry states the signal and the model's projected implication.
+  </p>
+  {% for item in report.brief_extras.headlines_wont_tell %}
+  <div class="fault-line" style="border-left:3px solid #E85D24;padding-left:8px;margin-bottom:6px;">
+    <div class="fl-trigger mono uppercase" style="color:#E85D24;font-size:8pt;letter-spacing:.04em;">Anomaly detected</div>
+    <div class="fl-desc">{{ item.finding }}</div>
+    <div class="fl-trigger" style="color:#494551;font-size:9pt;margin-top:2px"><strong>Model projects:</strong> {{ item.action }}</div>
+  </div>
+  {% endfor %}
+</section>
+{% elif report.key_anomalies %}
+<section class="no-break">
+  <h2>Signal Not In The Headlines</h2>
+  <p style="color:#666;font-size:11px;margin-top:-8px;margin-bottom:10px;">
+    Findings only the cascade surfaced — these are NOT in the press release.
+  </p>
+  {% for a in report.key_anomalies %}
+  <div class="fault-line" style="border-left:3px solid #E85D24;padding-left:8px;margin-bottom:6px;">
+    <div class="fl-trigger mono uppercase" style="color:#E85D24;font-size:8pt;letter-spacing:.04em;">Anomaly detected</div>
+    <div class="fl-desc">{{ a }}</div>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+<!-- Narrative overview -->
+{% if report.narrative and report.narrative.overview %}
+<section>
+  <h2>Overview</h2>
+  <div class="narrative">
+    <p>{{ report.narrative.overview }}</p>
+  </div>
+</section>
+{% endif %}
+
+<!-- Aggregate sentiment -->
+<section>
+  <h2>Network Sentiment</h2>
+  <table class="agent-table">
+    <thead><tr><th>Bucket</th><th>Share</th><th>Interpretation</th></tr></thead>
+    <tbody>
+      <tr><td>Hostile</td><td>{{ report.aggregate_sentiment.hostile_percent }}%</td><td>Active opposition; openly negative reaction</td></tr>
+      <tr><td>Tense</td><td>{{ report.aggregate_sentiment.tense_percent }}%</td><td>Wary; may shift hostile under pressure</td></tr>
+      <tr><td>Passive</td><td>{{ report.aggregate_sentiment.passive_percent }}%</td><td>Silent or non-committal</td></tr>
+      <tr><td>Supportive</td><td>{{ report.aggregate_sentiment.supportive_percent }}%</td><td>Actively backing the stimulus</td></tr>
+      <tr><td>Volatile total</td><td>{{ report.aggregate_sentiment.volatile_percent }}%</td><td>Combined hostile + tense — instability index</td></tr>
+    </tbody>
+  </table>
+  {% if report.brief_extras and report.brief_extras.sentiment_interpretation %}
+  <p style="margin-top:4px;font-size:11px;color:#494551">{{ report.brief_extras.sentiment_interpretation.line }}</p>
+  {% endif %}
+</section>
+
+<!-- Entity summaries -->
+{% if report.narrative and report.narrative.entity_summaries %}
+<section>
+  <h2>Key Entity Analysis</h2>
+  {% for ent in report.narrative.entity_summaries[:14] %}
+  <div class="entity-card">
+    <div class="ec-header">
+      <span class="ec-name">{{ ent.name }}</span>
+      <span class="ec-meta">{{ ent.type|upper }} · {{ ent.action|upper }}</span>
+    </div>
+    <div class="ec-explanation">{{ ent.explanation }}</div>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+<!-- Segment heatmap — promoted: leads the analytical layers -->
+{% if report.segment_heatmap %}
+<section class="no-break">
+  <h2>Segment Heatmap</h2>
+  {% if report.segment_stats %}
+  <p style="color:#666;font-size:11px;margin-top:-8px;margin-bottom:8px;">
+    {{ report.segment_stats.count }} segments ·
+    median {{ '%+.2f'|format(report.segment_stats.median) }} ·
+    mean {{ '%+.2f'|format(report.segment_stats.mean) }} ·
+    σ {{ '%.2f'|format(report.segment_stats.stddev) }} ·
+    range {{ '%+.2f'|format(report.segment_stats.min) }} → {{ '%+.2f'|format(report.segment_stats.max) }} ·
+    <strong style="color:#FF3B30">{{ report.segment_stats.critical_count }} critical</strong>,
+    <strong style="color:#3B8BD4">{{ report.segment_stats.stable_count }} stable</strong>.
+    Spread (σ) below 0.15 means uniform reaction; above 0.3 means meaningful variance across segments.
+  </p>
+  {% endif %}
+  {% if charts.segment_sentiment_bar %}
+  <div class="chart-block"><img src="data:image/png;base64,{{ charts.segment_sentiment_bar }}" alt="Segment sentiment, sorted"></div>
+  {% endif %}
+  <table class="heatmap">
+    <thead><tr><th>Segment</th><th>Sentiment</th><th>Stability</th><th>Agents</th></tr></thead>
+    <tbody>
+      {% for d in report.segment_heatmap %}
+      <tr>
+        <td><span class="swatch" style="background:{{ d.color }}"></span>{{ d.name }}</td>
+        <td class="mono">{{ '%+.2f'|format(d.sentiment) }}</td>
+        <td>{{ d.stability_level }}</td>
+        <td class="mono" style="color:#666">{{ d.n_agents or '—' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+<!-- Vertical extension sections (fork hook: manifest.vertical_report_sections) -->
+{% for sec in (report.vertical_sections or {}).values() %}
+<section class="no-break">
+  <h2>{{ sec.title or 'Vertical Section' }}</h2>
+  {% if sec.summary %}
+  <p style="color:#666;font-size:11px;margin-top:-8px;margin-bottom:8px;">{{ sec.summary }}</p>
+  {% endif %}
+  {% if sec.rows %}
+  <table class="actions">
+    <thead><tr><th style="width:44mm">Item</th><th>Finding</th></tr></thead>
+    <tbody>
+      {% for row in sec.rows %}
+      <tr><td>{{ row.label }}</td><td>{{ row.value }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</section>
+{% endfor %}
+
+<!-- High-variance agents -->
+{% if report.high_variance_agents %}
+<section class="no-break">
+  <h2>High-Variance Agents (Top 10)</h2>
+  {% if charts.high_variance_tornado %}
+  <div class="chart-block"><img src="data:image/png;base64,{{ charts.high_variance_tornado }}" alt="High-variance agent shift"></div>
+  {% endif %}
+  <table class="variance">
+    <thead><tr><th>Agent</th><th>Action</th><th>Shift</th></tr></thead>
+    <tbody>
+      {% for a in report.high_variance_agents[:10] %}
+      <tr>
+        <td>{{ a.demographic }}</td>
+        <td><span class="chip action-{{ a.action }}">{{ a.action }}</span></td>
+        <td class="mono {% if a.trend == 'up' %}delta-pos{% else %}delta-neg{% endif %}">{{ '▲' if a.trend == 'up' else '▼' }} {{ '%.2f'|format(a.pre_simulation_score) }} → {{ '%.2f'|format(a.post_simulation_score) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+<!-- Fault lines — evidence layer, ranked by severity -->
+{% if report.fault_lines %}
+<section>
+  <h2>Fault Lines ({{ report.fault_lines|length }}){% if report.headline_stat %} · {{ report.headline_stat.value }} {{ report.headline_stat.label }}{% endif %}</h2>
+  {% if charts.fault_line_severity_bar %}
+  <div class="chart-block"><img src="data:image/png;base64,{{ charts.fault_line_severity_bar }}" alt="Fault-line severity, ranked"></div>
+  {% endif %}
+  {% for fl in report.fault_lines %}
+  {% set headline = (report.voice.fault_line_headlines or {}).get(fl.title) if report.voice else none %}
+  <div class="fault-line {{ fl.severity }}">
+    <div class="fl-header">
+      <span class="fl-title">{{ headline or fl.title }}</span>
+      <span class="fl-sev">{{ fl.severity }}<span class="muted" style="font-size:7.5pt;font-weight:normal"> · {{ fl.severity_index }}/10</span></span>
+    </div>
+    {% if headline %}<div class="flr-tag mono" style="margin:1mm 0 0 0;display:inline-block;">{{ fl.title }}</div>{% endif %}
+    <div class="fl-desc">{{ fl.description }}</div>
+    {% if fl.triggered_by_agent and ' ' in fl.triggered_by_agent %}<div class="fl-trigger">Triggered by: {{ fl.triggered_by_agent }}</div>{% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+<!-- Advisory Scenarios — demoted: modeled projections, not directives -->
+{% if report.narrative and report.narrative.action_items %}
+<section>
+  <h2>Advisory Scenarios</h2>
+  <div class="advisory-disclaimer">
+    <strong>Modeled scenarios, not directives.</strong> Each item projects what a modeled actor may do and
+    the outcome the simulation predicts — not an instruction to any real actor.
+  </div>
+  {% for ai in report.narrative.action_items %}
+  <div class="tactic-card {{ ai.priority }}">
+    <div class="tc-head">
+      <span class="tc-priority {{ ai.priority }}">{{ loop.index }} · {{ ai.priority }}</span>
+      {% if ai.answers %}<span class="tc-answers">ANSWERS: {{ ai.answers }}</span>{% endif %}
+    </div>
+    {% if ai.target %}<div class="tc-target">Target: {{ ai.target }}</div>{% endif %}
+    <div class="tc-row"><span class="tc-lbl">IF ACTIVATED</span><span class="tc-val">{{ ai.action }}</span></div>
+    {% if ai.lever and ai.lever|lower != 'procedural' %}<div class="tc-row"><span class="tc-lbl">LEVER</span><span class="tc-val">{{ ai.lever }}</span></div>{% endif %}
+    {% if ai.channel %}<div class="tc-row"><span class="tc-lbl">VIA</span><span class="tc-val">{{ ai.channel }}</span></div>{% endif %}
+    {% if ai.rationale %}<div class="tc-row"><span class="tc-lbl pos">MODEL WEIGHTS THIS BECAUSE</span><span class="tc-val">{{ ai.rationale }}</span></div>{% endif %}
+    {% if ai.cost_of_inaction %}<div class="tc-row"><span class="tc-lbl neg">IF UNADDRESSED</span><span class="tc-val">{{ ai.cost_of_inaction }}</span></div>{% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+<!-- Orphaned Signal Actions -->
+{% if report.brief_extras and report.brief_extras.orphaned_actions %}
+<section class="no-break">
+  <h2>Orphaned Signal Actions</h2>
+  <p style="color:#666;font-size:11px;margin-top:-8px;margin-bottom:10px;">
+    Signals surfaced by the cascade with no matching scenario above — each is a projection worth a specific response.
+  </p>
+  <table class="actions">
+    <thead><tr><th style="width:18mm">Priority</th><th style="width:28mm">Target</th><th>Projected scenario</th><th>Rationale</th></tr></thead>
+    <tbody>
+      {% for ai in report.brief_extras.orphaned_actions %}
+      <tr>
+        <td><span class="priority {{ ai.priority }}">{{ ai.priority }}</span></td>
+        <td>{{ ai.target }}</td>
+        <td>{{ ai.action }}</td>
+        <td class="muted">{{ ai.rationale }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+<!-- Closing case study — narrated walkthrough of the highest-evidence fault line -->
+{% if report.closing_case %}
+{% set cc = report.closing_case %}
+<section class="no-break">
+  <h2>How This Fault Line Emerged</h2>
+  <div class="closing-case">
+    <p><strong>{{ cc.trigger_agent_name }}</strong> is the agent whose reaction most directly drove
+    <strong>{{ cc.fault_line_title }}</strong>{% if cc.severity %} ({{ cc.severity }} severity{% if cc.severity_index %}, {{ cc.severity_index }}/10{% endif %}){% endif %}.</p>
+
+    {% if cc.trigger_reasoning %}
+    <p><span class="cc-step">The reasoning</span> — {{ cc.trigger_reasoning }}</p>
+    {% endif %}
+
+    {% if cc.trigger_public_statement %}
+    <p class="cc-quote">"{{ cc.trigger_public_statement }}"</p>
+    {% endif %}
+
+    {% if cc.propagated_to %}
+    <p><span class="cc-step">How it propagated</span> —
+      {% for hop in cc.propagated_to %}
+      the shift reached <strong>{{ hop.to_agent_name }}</strong> ({{ "%+.2f"|format(hop.delta_transferred) }}, landing at {{ "%+.2f"|format(hop.target_sentiment_after) }}){{ ", then " if not loop.last else "" }}
+      {% endfor %}.
+    </p>
+    {% endif %}
+
+    {% if cc.sources %}
+    <p class="cc-sources">Grounded in {{ cc.sources|length }} source{{ 's' if cc.sources|length != 1 else '' }}{% if cc.voice_quotes %} and {{ cc.voice_quotes|length }} documented quote{{ 's' if cc.voice_quotes|length != 1 else '' }}{% endif %}.</p>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+<footer style="margin-top:8mm;padding-top:3mm;border-top:1pt solid #36343a;font-size:7.5pt;color:#494551;line-height:1.5">
+  <p class="mono uppercase" style="color:#E85D24;margin-bottom:2mm">Methodology Note</p>
+  <p>{{ branding.product_name }} simulates a modeled reaction network via a tier-cascade of AI-driven agents.
+  Each agent reaction can be grounded by live web search and validated against the represented actor's documented
+  public record. Sentiment shifts propagate along modeled influence edges. This is decision-support, not
+  prediction — use alongside on-the-ground intelligence.</p>
+  <p style="margin-top:2mm" class="dim mono uppercase">Generated {{ report.timestamp[:19] }} · Sim {{ report.simulation_id }} · {{ report.raw_reactions|length }} agents · {{ branding.product_name }} · CONFIDENTIAL</p>
+  {% if report.provenance %}
+  <p class="provenance">Provenance: created {{ report.provenance.created_at|round|int }} · input {{ report.provenance.input_hash[:12] }} · engine {{ report.provenance.engine_version }}</p>
+  {% endif %}
+</footer>
+
+</body>
+</html>
